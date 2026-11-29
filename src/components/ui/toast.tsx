@@ -3,21 +3,24 @@ import { Toaster as SonnerToaster, toast as sonnerToast } from 'sonner'
 
 /**
  * Figma "Toast": brief confirmation of something the user just did, with an
- * optional action (e.g. Undo). Bottom of the screen, stays ≥ 6s (10s with an
- * action) and pauses on hover/focus. Toasts add to inline feedback, never
+ * optional action (e.g. Undo). Bottom of the screen, closes after 2s and pauses
+ * on hover/focus. Toasts add to inline feedback, never
  * replace it: errors that block progress are always shown beside the problem
  * (Alert or field error) as well.
  *
  * App code calls `notify` and never imports sonner directly, so the toast
  * library can be swapped without touching features.
  */
+/** Every toast closes after 2 seconds (still pauses while hovered or focused). */
+const TOAST_DURATION_MS = 2_000
+
 export type ToastTone = 'neutral' | 'success' | 'error'
 
 export interface NotifyOptions {
   message: string
   tone?: ToastTone
   action?: { label: string; onClick: () => void }
-  /** Milliseconds; defaults to 6000, or 10000 when there is an action. */
+  /** Milliseconds; defaults to 2000 for every toast, including ones with an action. */
   duration?: number
   /**
    * Toasts with the same id replace each other instead of stacking (e.g. one
@@ -39,7 +42,7 @@ export function notify({ message, tone = 'neutral', action, duration, id }: Noti
   return show[tone](message, {
     id: id ?? message,
     icon: toneIcon[tone],
-    duration: duration ?? (action ? 10_000 : 6_000),
+    duration: duration ?? TOAST_DURATION_MS,
     ...(action ? { action: { label: action.label, onClick: action.onClick } } : {}),
   })
 }
