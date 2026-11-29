@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import './tokens.css';
+
+/*
+ * Tailwind theme: semantic tokens only. The default palette, radii, shadows and
+ * breakpoints are cleared so components can only use FreshCart values.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-canvas: var(--fc-color-bg-canvas);
+  --color-surface: var(--fc-color-surface-default);
+  --color-surface-elevated: var(--fc-color-surface-elevated);
+  --color-surface-subtle: var(--fc-color-surface-subtle);
+  --color-surface-selected: var(--fc-color-surface-selected);
+  --color-surface-inverse: var(--fc-color-surface-inverse);
+  --color-overlay: var(--fc-color-surface-overlay);
+
+  --color-fg-primary: var(--fc-color-text-primary);
+  --color-fg-secondary: var(--fc-color-text-secondary);
+  --color-fg-muted: var(--fc-color-text-muted);
+  --color-fg-inverse: var(--fc-color-text-inverse);
+  --color-fg-brand: var(--fc-color-text-brand);
+  --color-fg-brand-inverse: var(--fc-color-text-brand-inverse);
+  --color-fg-disabled: var(--fc-color-text-disabled);
+
+  --color-icon: var(--fc-color-icon-default);
+  --color-icon-muted: var(--fc-color-icon-muted);
+  --color-icon-inverse: var(--fc-color-icon-inverse);
+
+  --color-line-subtle: var(--fc-color-border-subtle);
+  --color-line: var(--fc-color-border-default);
+  --color-line-focus: var(--fc-color-border-focus);
+  --color-line-selected: var(--fc-color-border-selected);
+
+  --color-action: var(--fc-color-action-primary);
+  --color-action-hover: var(--fc-color-action-primary-hover);
+  --color-action-pressed: var(--fc-color-action-primary-pressed);
+  --color-action-secondary: var(--fc-color-action-secondary);
+  --color-action-secondary-hover: var(--fc-color-action-secondary-hover);
+  --color-action-disabled: var(--fc-color-action-disabled);
+
+  --color-accent: var(--fc-color-accent-highlight);
+
+  --color-success-bg: var(--fc-color-status-success-bg);
+  --color-success-fg: var(--fc-color-status-success-fg);
+  --color-success-border: var(--fc-color-status-success-border);
+  --color-warning-bg: var(--fc-color-status-warning-bg);
+  --color-warning-fg: var(--fc-color-status-warning-fg);
+  --color-warning-border: var(--fc-color-status-warning-border);
+  --color-error-bg: var(--fc-color-status-error-bg);
+  --color-error-fg: var(--fc-color-status-error-fg);
+  --color-error-border: var(--fc-color-status-error-border);
+  --color-info-bg: var(--fc-color-status-info-bg);
+  --color-info-fg: var(--fc-color-status-info-fg);
+  --color-info-border: var(--fc-color-status-info-border);
+
+  /* 4px grid: one Tailwind spacing step = --fc-space-4 (p-4 = 16px, gap-6 = 24px). */
+  --spacing: var(--fc-space-4);
+  --spacing-touch: var(--fc-size-touch-min);
+  --spacing-control-md: var(--fc-size-control-md);
+  --spacing-control-lg: var(--fc-size-control-lg);
+  --spacing-icon-sm: var(--fc-size-icon-sm);
+  --spacing-icon-md: var(--fc-size-icon-md);
+  --spacing-icon-lg: var(--fc-size-icon-lg);
+  --container-content: var(--fc-layout-max-width);
+
+  --radius-*: initial;
+  --radius-sm: var(--fc-radius-sm);
+  --radius-md: var(--fc-radius-md);
+  --radius-lg: var(--fc-radius-lg);
+  --radius-xl: var(--fc-radius-xl);
+  --radius-full: var(--fc-radius-full);
+
+  --shadow-*: initial;
+  --shadow-raised: var(--fc-elevation-raised);
+  --shadow-sticky: var(--fc-elevation-sticky);
+  --shadow-overlay: var(--fc-elevation-overlay);
+
+  --font-sans: var(--fc-font-family-sans);
+
+  --ease-standard: var(--fc-motion-easing-standard);
+  --ease-enter: var(--fc-motion-easing-enter);
+  --ease-exit: var(--fc-motion-easing-exit);
+
+  /*
+   * Breakpoints (mobile-first). md/lg come from the Figma layout grids
+   * (Tablet 8-col, Desktop 12-col); xl covers large desktop displays.
+   */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 26.25rem; /* 420px  large phones */
+  --breakpoint-md: 37.5rem; /* 600px  tablets */
+  --breakpoint-lg: 64rem; /* 1024px laptops / tablet landscape */
+  --breakpoint-xl: 90rem; /* 1440px large desktop */
+}
+
+/* ---------- Text styles (Figma text styles, Instrument Sans) ---------- */
+@utility text-display {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025rem;
+}
+@utility text-h1 {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.0125rem;
+}
+@utility text-h2 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility text-h3 {
+  font-size: 1rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+@utility text-body-lg {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+@utility text-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+@utility text-label {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility text-button {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility text-caption {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.0125rem;
+}
+@utility text-price-lg {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.0125rem;
+  font-variant-numeric: tabular-nums;
+}
+@utility text-price {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Helpers ---------- */
+/* Figma Focus ring: 2px ring with a 2px gap, so it reads against any fill. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--fc-border-width-strong) solid var(--fc-color-border-focus);
+    outline-offset: var(--fc-space-2);
+  }
+}
+/* Minimum 44×44px touch target. */
+@utility tap {
+  min-width: var(--fc-size-touch-min);
+  min-height: var(--fc-size-touch-min);
+}
+/* Horizontal page padding that also clears the notch in landscape. */
+@utility px-page {
+  padding-left: max(var(--fc-space-16), env(safe-area-inset-left));
+  padding-right: max(var(--fc-space-16), env(safe-area-inset-right));
+  @media (width >= 37.5rem) {
+    padding-left: max(var(--fc-space-24), env(safe-area-inset-left));
+    padding-right: max(var(--fc-space-24), env(safe-area-inset-right));
+  }
+  @media (width >= 64rem) {
+    padding-left: var(--fc-space-32);
+    padding-right: var(--fc-space-32);
+  }
+}
+@utility transition-base {
+  transition-duration: var(--fc-motion-duration-base);
+  transition-timing-function: var(--fc-motion-easing-standard);
+}
+@utility transition-fast {
+  transition-duration: var(--fc-motion-duration-fast);
+  transition-timing-function: var(--fc-motion-easing-standard);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--fc-color-border-subtle);
+  }
+
+  html {
+    /* Keep focused or scrolled-to content clear of the sticky header and bottom action bars (WCAG 2.4.11). */
+    scroll-padding-top: 8.5rem;
+    scroll-padding-bottom: 7.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--fc-color-bg-canvas);
+    color: var(--fc-color-text-primary);
+    font-family: var(--fc-font-family-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-top: 6rem;
+      scroll-padding-bottom: 2rem;
+    }
+  }
+
+  /* Fieldsets default to min-width: min-content, which lets wide children (e.g. scrolling strips) overflow. */
+  fieldset {
+    min-width: 0;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* Always-visible keyboard focus; pointer focus stays quiet. */
+  :focus-visible {
+    outline: var(--fc-border-width-strong) solid var(--fc-color-border-focus);
+    outline-offset: var(--fc-space-2);
+  }
+
+  /* Figma iconography: line icons with a 1.75px stroke. */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+}
+
+/* Respect users who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

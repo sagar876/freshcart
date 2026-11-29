@@ -1,0 +1,158 @@
+/*
+ * FreshCart design tokens — from the Figma variables in the
+ * "FreshCart Checkout — Design System" file (collections: Primitives, Color,
+ * Dimension, Typography, Motion; effect styles: Elevation/*, Focus ring).
+ *
+ * Names follow the Figma WEB code syntax (var(--fc-…)).
+ * Primitives are the only place raw colour values appear; components use the
+ * semantic tokens via the Tailwind theme in globals.css.
+ */
+:root {
+  /* ---------- Primitives ---------- */
+  --fc-color-brand-50: #edf6ef;
+  --fc-color-brand-100: #d3eada;
+  --fc-color-brand-200: #a8d3b4;
+  --fc-color-brand-300: #72b588;
+  --fc-color-brand-400: #3e945f;
+  --fc-color-brand-500: #1f7a47;
+  --fc-color-brand-600: #16653a;
+  --fc-color-brand-700: #11512e;
+  --fc-color-brand-800: #0d3f24;
+  --fc-color-brand-900: #092d1a;
+
+  --fc-color-neutral-0: #ffffff;
+  --fc-color-neutral-25: #fbfaf7;
+  --fc-color-neutral-50: #f6f5f1;
+  --fc-color-neutral-100: #eceae3;
+  --fc-color-neutral-200: #dcd9cf;
+  --fc-color-neutral-300: #c4c0b4;
+  --fc-color-neutral-400: #9c978b;
+  --fc-color-neutral-500: #7a766c;
+  --fc-color-neutral-600: #5e5b53;
+  --fc-color-neutral-700: #45433d;
+  --fc-color-neutral-800: #2e2d29;
+  --fc-color-neutral-900: #1c1b18;
+  --fc-color-neutral-scrim: rgb(28 27 24 / 0.48);
+
+  --fc-color-citrus-50: #faf5d7;
+  --fc-color-citrus-100: #f2e7a8;
+
+  --fc-color-success-50: #eaf6ed;
+  --fc-color-success-600: #1e7b3a;
+  --fc-color-success-700: #17602f;
+  --fc-color-warning-50: #fff4e0;
+  --fc-color-warning-600: #b45309;
+  --fc-color-warning-700: #8a3b0b;
+  --fc-color-error-50: #fdedec;
+  --fc-color-error-600: #c2261d;
+  --fc-color-error-700: #a11d16;
+  --fc-color-info-50: #eaf2fb;
+  --fc-color-info-600: #1f5fad;
+  --fc-color-info-700: #184c8a;
+
+  /* ---------- Semantic colour (Color / Light) ---------- */
+  --fc-color-bg-canvas: var(--fc-color-neutral-50);
+  --fc-color-surface-default: var(--fc-color-neutral-0);
+  --fc-color-surface-elevated: var(--fc-color-neutral-0);
+  --fc-color-surface-subtle: var(--fc-color-neutral-100);
+  --fc-color-surface-selected: var(--fc-color-brand-50);
+  --fc-color-surface-overlay: var(--fc-color-neutral-scrim);
+  --fc-color-surface-inverse: var(--fc-color-neutral-900);
+
+  --fc-color-text-primary: var(--fc-color-neutral-900);
+  --fc-color-text-secondary: var(--fc-color-neutral-700);
+  --fc-color-text-muted: var(--fc-color-neutral-600);
+  --fc-color-text-inverse: var(--fc-color-neutral-0);
+  --fc-color-text-brand: var(--fc-color-brand-700);
+  --fc-color-text-brand-inverse: var(--fc-color-brand-200);
+  --fc-color-text-disabled: var(--fc-color-neutral-400);
+
+  --fc-color-icon-default: var(--fc-color-neutral-800);
+  --fc-color-icon-muted: var(--fc-color-neutral-600);
+  --fc-color-icon-inverse: var(--fc-color-neutral-0);
+
+  --fc-color-border-subtle: var(--fc-color-neutral-200);
+  --fc-color-border-default: var(--fc-color-neutral-500);
+  --fc-color-border-focus: var(--fc-color-info-600);
+  --fc-color-border-selected: var(--fc-color-brand-600);
+
+  --fc-color-action-primary: var(--fc-color-brand-600);
+  --fc-color-action-primary-hover: var(--fc-color-brand-700);
+  --fc-color-action-primary-pressed: var(--fc-color-brand-800);
+  --fc-color-action-secondary: var(--fc-color-neutral-0);
+  --fc-color-action-secondary-hover: var(--fc-color-brand-50);
+  --fc-color-action-disabled: var(--fc-color-neutral-100);
+
+  --fc-color-accent-highlight: var(--fc-color-citrus-100);
+
+  --fc-color-status-success-bg: var(--fc-color-success-50);
+  --fc-color-status-success-fg: var(--fc-color-success-700);
+  --fc-color-status-success-border: var(--fc-color-success-600);
+  --fc-color-status-warning-bg: var(--fc-color-warning-50);
+  --fc-color-status-warning-fg: var(--fc-color-warning-700);
+  --fc-color-status-warning-border: var(--fc-color-warning-600);
+  --fc-color-status-error-bg: var(--fc-color-error-50);
+  --fc-color-status-error-fg: var(--fc-color-error-700);
+  --fc-color-status-error-border: var(--fc-color-error-600);
+  --fc-color-status-info-bg: var(--fc-color-info-50);
+  --fc-color-status-info-fg: var(--fc-color-info-700);
+  --fc-color-status-info-border: var(--fc-color-info-600);
+
+  /* ---------- Dimension ---------- */
+  --fc-space-0: 0px;
+  --fc-space-2: 2px;
+  --fc-space-4: 4px;
+  --fc-space-8: 8px;
+  --fc-space-12: 12px;
+  --fc-space-16: 16px;
+  --fc-space-20: 20px;
+  --fc-space-24: 24px;
+  --fc-space-32: 32px;
+  --fc-space-40: 40px;
+  --fc-space-48: 48px;
+  --fc-space-64: 64px;
+
+  --fc-radius-none: 0px;
+  --fc-radius-sm: 6px;
+  --fc-radius-md: 12px;
+  --fc-radius-lg: 16px;
+  --fc-radius-xl: 24px;
+  --fc-radius-full: 999px;
+
+  --fc-size-touch-min: 44px;
+  --fc-size-control-md: 48px;
+  --fc-size-control-lg: 56px;
+  --fc-size-icon-sm: 16px;
+  --fc-size-icon-md: 20px;
+  --fc-size-icon-lg: 24px;
+
+  --fc-border-width-default: 1px;
+  --fc-border-width-strong: 2px;
+
+  /* Content container (Figma: desktop content is a centred 1128px column). */
+  --fc-layout-max-width: 1128px;
+
+  /* ---------- Typography ---------- */
+  --fc-font-family-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* ---------- Motion ---------- */
+  --fc-motion-duration-fast: 120ms;
+  --fc-motion-duration-base: 200ms;
+  --fc-motion-duration-slow: 320ms;
+  --fc-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --fc-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --fc-motion-easing-enter: cubic-bezier(0, 0, 0, 1);
+
+  /* ---------- Elevation (effect styles) ---------- */
+  --fc-elevation-raised: 0 1px 2px rgb(28 27 24 / 0.06), 0 1px 1px rgb(28 27 24 / 0.04);
+  --fc-elevation-sticky: 0 -4px 16px rgb(28 27 24 / 0.08);
+  --fc-elevation-overlay: 0 12px 32px rgb(28 27 24 / 0.16), 0 2px 6px rgb(28 27 24 / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fc-motion-duration-fast: 0ms;
+    --fc-motion-duration-base: 0ms;
+    --fc-motion-duration-slow: 0ms;
+  }
+}

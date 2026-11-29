@@ -2,7 +2,7 @@
 
 A grocery shopping prototype for Dubai: browse products, manage a cart, and check out with delivery details, a delivery time and a mock payment — with every fee visible from the cart onward.
 
-**Live demo:** _deployment URL added after the first deploy_
+**Live demo:** https://freshcart-mocha-pi.vercel.app
 
 > Prototype: there is no real backend or payment gateway. All data comes from an in-browser mock API, no payment is taken and nothing is delivered.
 
@@ -83,13 +83,14 @@ Saved cards for the demo account: Visa •• 4242 succeeds, Mastercard •• 0
 
 ## Analytics
 
-Google Analytics 4 (funnel) and Microsoft Clarity (recordings, heatmaps), behind one service (`services/analytics`). Nothing loads or is sent until the shopper accepts the consent banner.
+Google Analytics 4 (funnel) and Microsoft Clarity (recordings, heatmaps), behind one service (`services/analytics`). By default analytics runs without a consent prompt; shoppers can opt out at any time via **Privacy choices** on the shop page. Set `VITE_ANALYTICS_REQUIRE_CONSENT=true` to show a consent banner and load nothing until the shopper accepts (recommended before collecting data from real users in regions such as the EU/UK or under UAE PDPL).
 
 | Variable | Purpose |
 |---|---|
 | `VITE_GA4_MEASUREMENT_ID` | e.g. `G-XXXXXXXXXX`; empty = off |
 | `VITE_CLARITY_PROJECT_ID` | Clarity project id; empty = off |
 | `VITE_ANALYTICS_DEBUG` | `true` prints the exact payloads to the console |
+| `VITE_ANALYTICS_REQUIRE_CONSENT` | `false` (default): on by default with opt-out; `true`: consent banner first |
 | `VITE_APP_ENV` | `prototype` marks all events `is_demo` and sends purchases as `purchase_completed` instead of GA4 `purchase`, so demo orders are never revenue |
 
 - Events: `product_list_viewed`, `product_viewed`, `product_added_to_cart`, `product_quantity_updated`, `cart_viewed`, `cart_item_removed`, `cart_quantity_updated`, `begin_checkout`, `checkout_step_viewed`, `delivery_details_completed`, `delivery_slot_selected`, `delivery_slot_unavailable`, `payment_started`, `payment_failed`, `payment_retried`, `purchase_completed`. Ecommerce events use GA4 names (`view_item_list`, `add_to_cart`, `view_cart`, `begin_checkout`, `add_shipping_info`, `add_payment_info` …).
@@ -98,10 +99,17 @@ Google Analytics 4 (funnel) and Microsoft Clarity (recordings, heatmaps), behind
 
 ## Deployment (Vercel)
 
-`vercel.json` configures the Vite build, single-page routing and caching (the mock service worker is never cached). Production defaults are in `.env.production` (no secrets); values set in the Vercel project's Environment Variables take precedence — add the analytics IDs there.
+Live: **https://freshcart-mocha-pi.vercel.app**
+
+`vercel.json` configures the Vite build, single-page routing, security headers and caching (the mock service worker is never cached). Production defaults are in `.env.production` (no secrets); values set in the Vercel project's Environment Variables take precedence. Production currently sets `VITE_GA4_MEASUREMENT_ID` and `VITE_CLARITY_PROJECT_ID` there.
+
+Deploy by building locally with Vercel's build and uploading the output:
 
 ```bash
-pnpm dlx vercel        # preview deployment
-pnpm dlx vercel --prod # production
+pnpm dlx vercel login
+pnpm dlx vercel pull --yes --environment=production   # project settings + env vars
+pnpm dlx vercel build --prod
+pnpm dlx vercel deploy --prebuilt --prod
 ```
-# freshcart
+
+A remote build (`vercel deploy --prod` without `--prebuilt`) completed but served no files on the first attempt, so the prebuilt flow above is the verified path.

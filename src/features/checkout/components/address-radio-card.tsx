@@ -1,0 +1,49 @@
+import { Check } from 'lucide-react'
+import type { ComponentProps, ReactNode } from 'react'
+import { cn } from '@/lib/utils'
+
+type AddressRadioCardProps = Omit<ComponentProps<'input'>, 'type' | 'children'> & {
+  checked: boolean
+  children: ReactNode
+  /** Shown under the content when the option can't be chosen. */
+  unavailableNote?: string | undefined
+}
+
+/**
+ * A native radio styled as a selectable card (Figma "Radio" in a card list).
+ * Selected = 2px brand border + tick, never colour alone. Arrow keys move
+ * between cards because they share one radio group.
+ */
+export function AddressRadioCard({ checked, disabled, children, unavailableNote, className, id, ...inputProps }: AddressRadioCardProps) {
+  const noteId = unavailableNote && id ? `${id}-note` : undefined
+  return (
+    <label
+      className={cn(
+        'relative flex min-h-control-lg items-start gap-3 rounded-md border bg-surface p-4 transition-colors transition-fast',
+        'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-line-focus',
+        disabled ? 'cursor-not-allowed bg-surface-subtle' : 'cursor-pointer',
+        checked ? 'border-line-selected bg-surface-selected shadow-[inset_0_0_0_1px_var(--fc-color-border-selected)]' : 'border-line-subtle',
+        !checked && !disabled && 'hover:border-line',
+        className,
+      )}
+    >
+      <input type="radio" id={id} checked={checked} disabled={disabled} aria-describedby={noteId} className="sr-only" {...inputProps} />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        {children}
+        {unavailableNote ? (
+          <span id={noteId} className="mt-1 text-caption text-warning-fg">
+            {unavailableNote}
+          </span>
+        ) : null}
+      </span>
+      {disabled ? null : (
+        <span
+          aria-hidden="true"
+          className={cn('flex size-6 shrink-0 items-center justify-center rounded-full border', checked ? 'border-action bg-action text-fg-inverse' : 'border-line')}
+        >
+          {checked ? <Check className="size-icon-sm" /> : null}
+        </span>
+      )}
+    </label>
+  )
+}
