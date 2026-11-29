@@ -6,6 +6,7 @@ import type { PaymentMethod } from '@/domain/models'
 import { CardFormSchema, isSavedCardExpired, type CardFormValues } from '@/domain/validation/card'
 import { useSessionStore } from '@/features/account/session-store'
 import { notify } from '@/components/ui/toast'
+import { announce } from '@/lib/announce'
 import { isApiError, toAppError } from '@/lib/errors'
 import { env } from '@/config/env'
 import { isAnalyticsAllowed, useConsentStore } from '@/features/consent/consent-store'
@@ -119,7 +120,7 @@ export function usePaymentStep() {
       case 'cancelled':
         trackFailure('cancelled_at_bank')
         setNotice('cancelled')
-        notify({ id: 'payment-outcome', message: 'Payment cancelled. You have not been charged.' })
+        announce('Payment cancelled. You have not been charged.')
         return
     }
   }
@@ -129,6 +130,8 @@ export function usePaymentStep() {
     trackFailure(toAppError(error).apiCode ?? toAppError(error).code)
     const field = CARD_FIELD_ERRORS[toAppError(error).apiCode ?? '']
     if (field) cardForm.setError(field, { message: toAppError(error).userMessage ?? 'Check this card detail' }, { shouldFocus: true })
+    // Card detail problems are shown on the field; anything else means the order didn't go through.
+    else notify({ id: 'payment-outcome', tone: 'error', message: "We couldn't place your order. You have not been charged." })
   }
 
   const submitChoice = (paymentChoice: PaymentChoice) => {

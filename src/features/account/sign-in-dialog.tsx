@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { notify } from '@/components/ui/toast'
 import { UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Alert } from '@/components/ui/alert'
@@ -28,7 +29,9 @@ export function SignInPrompt({ title = 'Have an account?', description = 'Sign i
       signIn(customer)
       void queryClient.invalidateQueries({ queryKey: checkoutKeys.addresses })
       setOpen(false)
+      notify({ tone: 'success', id: 'session', message: `Signed in as ${customer.name.split(' ')[0]}` })
     },
+    onError: () => notify({ tone: 'error', id: 'session', message: "Couldn't sign you in. Try again." }),
   })
 
   return (

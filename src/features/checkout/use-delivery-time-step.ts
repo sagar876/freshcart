@@ -5,7 +5,6 @@ import { z } from 'zod'
 import { ROUTES } from '@/config/routes'
 import { DeliverySlotSchema, type DeliverySlot } from '@/domain/models'
 import { findSlot, firstOpenDay, isHoldActive, nearestAlternatives } from '@/domain/rules/delivery-slots'
-import { notify } from '@/components/ui/toast'
 import { announce } from '@/lib/announce'
 import { AppError, isApiError } from '@/lib/errors'
 import { holdDeliverySlot } from './api'
@@ -93,7 +92,7 @@ export function useDeliveryTimeStep() {
         autoPicking.current = false
         return
       }
-      notify({ id: 'delivery-slot', tone: 'success', message: `${relativeDay(days, slot.date)}, ${slot.kind === 'express' ? 'Express' : slot.label} reserved for 15 minutes` })
+      announce(`${relativeDay(days, slot.date)}, ${slot.kind === 'express' ? 'Express' : slot.label} reserved for 15 minutes.`)
     },
     onError: (error, slot) => {
       // If the automatic Express pick fails, the shopper just chooses a time as usual.

@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { notify } from '@/components/ui/toast'
+import { announce } from '@/lib/announce'
 import { MAX_QUANTITY_PER_PRODUCT } from '@/domain/rules/inventory'
 import { analytics } from '@/services/analytics/analytics-service'
 import { cartLineItem, ecommerce } from '@/services/analytics/items'
@@ -11,13 +12,16 @@ export function useCartLineControls(line: CartSummaryLine) {
   const { productId, snapshot, maxOrderQuantity } = line
   const name = snapshot.name
 
-  const remove = useCallback(() => {
+  /** Removes the line. Only − at quantity 1 shows the Undo toast; the Remove button just removes it. */
+  const removeLine = useCallback((withUndo: boolean) => {
     const { lines, removeItem, restoreLine } = useCartStore.getState()
     const index = lines.findIndex((l) => l.productId === productId)
     const removed = lines[index]
     if (!removed) return
     removeItem(productId)
     analytics.track('cart_item_removed', { ...ecommerce([cartLineItem(removed)]), source: 'cart' })
+    announce(`${name} removed from cart.`)
+    if (!withUndo) return
     notify({
       id: `cart-${productId}`,
       message: `${name} removed from your cart`,
@@ -25,12 +29,14 @@ export function useCartLineControls(line: CartSummaryLine) {
     })
   }, [productId, name])
 
+  const remove = useCallback(() => removeLine(false), [removeLine])
+
   const increment = useCallback(() => {
     const current = useCartStore.getState().lines.find((l) => l.productId === productId)?.quantity ?? 0
     useCartStore.getState().setQuantity(productId, current + 1, maxOrderQuantity)
     const next = Math.min(current + 1, maxOrderQuantity)
     if (next > current) {
-      notify({ id: `cart-${productId}`, message: `${name}: quantity updated to ${next}` })
+      announce(`${name}: ${next} in cart.`)
       analytics.track('cart_quantity_updated', { ...ecommerce([cartLineItem(line, 1)]), source: 'cart', quantity_delta: 1, new_quantity: next })
     }
   }, [productId, name, maxOrderQuantity, line])
@@ -38,13 +44,13 @@ export function useCartLineControls(line: CartSummaryLine) {
   const decrement = useCallback(() => {
     const current = useCartStore.getState().lines.find((l) => l.productId === productId)?.quantity ?? 0
     if (current <= 1) {
-      remove()
+      removeLine(true)
       return
     }
     useCartStore.getState().setQuantity(productId, current - 1, maxOrderQuantity)
-    notify({ id: `cart-${productId}`, message: `${name}: quantity updated to ${current - 1}` })
+    announce(`${name}: ${current - 1} in cart.`)
     analytics.track('cart_quantity_updated', { ...ecommerce([cartLineItem(line, 1)]), source: 'cart', quantity_delta: -1, new_quantity: current - 1 })
-  }, [productId, name, maxOrderQuantity, remove, line])
+  }, [productId, name, maxOrderQuantity, removeLine, line])
 
   const atMax = line.quantity >= maxOrderQuantity
   const limitMessage = !atMax

@@ -17,7 +17,7 @@ export function useSignOut() {
     useSessionStore.getState().signOut()
     useCheckoutStore.getState().reset()
     queryClient.removeQueries({ queryKey: orderKeys.all })
-    notify({ message: 'You’re signed out' })
+    notify({ tone: 'success', id: 'session', message: 'You’re signed out' })
     void navigate(ROUTES.home)
   }
 }

@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
-import { notify } from '@/components/ui/toast'
 import { ROUTES } from '@/config/routes'
 import type { Address } from '@/domain/models'
 import { combineDeliveryInstructions, type Contact } from '@/domain/validation/contact-address'
@@ -73,7 +72,6 @@ export function useDetailsStep() {
     onSuccess: (details, values) => {
       useCheckoutStore.getState().confirmDetails(details)
       trackDetailsCompleted(commerce, signedIn ? 'returning' : 'guest', isNewAddress(values) ? 'new' : 'saved', isNewAddress(values) && signedIn && values.saveAddress)
-      if (isNewAddress(values) && signedIn && values.saveAddress) notify({ tone: 'success', message: 'Address saved to your account' })
       void queryClient.invalidateQueries({ queryKey: checkoutKeys.addresses })
       void navigate(ROUTES.checkoutDeliveryTime, { state: checkoutNavState('details') })
     },
