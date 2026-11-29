@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { notify } from '@/components/ui/toast'
+import { announce } from '@/lib/announce'
 import type { Product } from '@/domain/models'
 import { MAX_QUANTITY_PER_PRODUCT } from '@/domain/rules/inventory'
 import { analytics } from '@/services/analytics/analytics-service'
@@ -34,7 +35,8 @@ export function useProductCartControls(product: Product): ProductCartControls {
     addItem(product, 1)
     const next = useCartStore.getState().lines.find((l) => l.productId === product.id)?.quantity ?? 0
     if (next > 0) {
-      notify({ id: `cart-${product.id}`, tone: 'success', message: `${product.name} added to your cart` })
+      // No toast: it would cover the cart bar's checkout button. Screen readers are told instead.
+      announce(`${product.name} added to cart. ${next} in cart.`)
       analytics.track('product_added_to_cart', { ...ecommerce([productItem(product, 1)]), source: 'listing' })
     }
   }, [product])
@@ -42,7 +44,7 @@ export function useProductCartControls(product: Product): ProductCartControls {
   const increment = useCallback(() => {
     useCartStore.getState().increment(product)
     const next = useCartStore.getState().lines.find((l) => l.productId === product.id)?.quantity ?? 0
-    notify({ id: `cart-${product.id}`, message: `${product.name}: ${next} in your cart` })
+    announce(`${product.name}: ${next} in cart.`)
     analytics.track('product_quantity_updated', { ...ecommerce([productItem(product, 1)]), source: 'listing', quantity_delta: 1, new_quantity: next })
   }, [product])
 
@@ -62,7 +64,7 @@ export function useProductCartControls(product: Product): ProductCartControls {
         action: { label: 'Undo', onClick: () => useCartStore.getState().addItem(product, 1) },
       })
     } else {
-      notify({ id: `cart-${product.id}`, message: `${product.name}: ${before - 1} in your cart` })
+      announce(`${product.name}: ${before - 1} in cart.`)
     }
   }, [product])
 
