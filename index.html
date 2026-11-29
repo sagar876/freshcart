@@ -7,6 +7,20 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="FreshCart — groceries delivered fast." />
     <title>FreshCart</title>
+    <script>
+      // Shop page only: start downloading the first product photo (the page's largest image) while the app loads.
+      // It's the first product in the catalogue's default order; if that ever changes, this is only a wasted 12 KB.
+      if (location.pathname === '/') {
+        var l = document.createElement('link')
+        l.rel = 'preload'
+        l.as = 'image'
+        l.href = '/images/products/dates-400.webp'
+        l.setAttribute('imagesrcset', '/images/products/dates-200.webp 200w, /images/products/dates-400.webp 400w, /images/products/dates.webp 600w')
+        l.setAttribute('imagesizes', '(min-width: 1440px) 200px, (min-width: 1024px) 23vw, (min-width: 600px) 31vw, 47vw')
+        l.setAttribute('fetchpriority', 'high')
+        document.head.appendChild(l)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -26,8 +26,8 @@ export interface ProductCardProps {
   onAdd: () => void
   onIncrement: () => void
   onDecrement: () => void
-  /** Eager-load the image (first row on screen). */
-  priority?: boolean
+  /** First row on screen: load eagerly; 'high' also fetches it first. */
+  priority?: boolean | 'high'
 }
 
 /**

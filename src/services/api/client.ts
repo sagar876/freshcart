@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { env } from '@/config/env'
 import { AppError } from '@/lib/errors'
+import { mockApiReady } from './mock-ready'
 
 type QueryValue = string | number | boolean | readonly string[] | undefined
 
@@ -45,6 +46,7 @@ export async function apiRequest<TSchema extends z.ZodType>(
 ): Promise<z.infer<TSchema>> {
   const timeout = timeoutMs ? AbortSignal.timeout(timeoutMs) : null
   const signals = [signal, timeout].filter((s): s is AbortSignal => Boolean(s))
+  await mockApiReady()
   let response: Response
   try {
     response = await fetch(buildUrl(path, query), {

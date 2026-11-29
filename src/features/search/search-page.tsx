@@ -94,7 +94,7 @@ export function SearchPage() {
           <ProductGrid>
             {results.map((product, i) => (
               <li key={product.id}>
-                <ShopProductCard product={product} index={i} priority={i < 4} />
+                <ShopProductCard product={product} index={i} priority={i < 2 ? 'high' : i < 6} />
               </li>
             ))}
           </ProductGrid>

@@ -2,23 +2,27 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from '@/app/app'
 import { env } from '@/config/env'
+import { registerMockApiStartup } from '@/services/api/mock-ready'
 import '@/styles/globals.css'
 
-async function bootstrap() {
-  const rootElement = document.getElementById('root')
-  if (!rootElement) throw new Error('Root element #root not found')
+const rootElement = document.getElementById('root')
+if (!rootElement) throw new Error('Root element #root not found')
 
-  if (env.enableMockApi) {
-    const { startMockApi } = await import('@/infrastructure/mock-api/browser')
-    await startMockApi()
-  }
-
-  document.title = env.appName
-  createRoot(rootElement).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
+// The mock API starts once the page has loaded, so it never competes with the first paint
+// (the shop renders from a catalogue snapshot meanwhile). API requests wait for it.
+if (env.enableMockApi) {
+  registerMockApiStartup(
+    new Promise<void>((resolve) => {
+      const start = () => resolve(import('@/infrastructure/mock-api/browser').then(({ startMockApi }) => startMockApi()))
+      if (document.readyState === 'complete') start()
+      else window.addEventListener('load', start, { once: true })
+    }),
   )
 }
 
-void bootstrap()
+document.title = env.appName
+createRoot(rootElement).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

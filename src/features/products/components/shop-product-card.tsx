@@ -4,7 +4,7 @@ import { useProductImpression } from '../use-shop-analytics'
 import { ProductCard } from './product-card'
 
 /** ProductCard connected to the cart store (and impression analytics). */
-export function ShopProductCard({ product, index, priority }: { product: Product; index: number; priority?: boolean }) {
+export function ShopProductCard({ product, index, priority }: { product: Product; index: number; priority?: boolean | 'high' }) {
   const controls = useProductCartControls(product)
   const impressionRef = useProductImpression(product, index)
   return (

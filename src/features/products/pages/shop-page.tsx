@@ -95,7 +95,7 @@ export function ShopPage() {
               <ProductGrid>
                 {products.map((product, i) => (
                   <li key={product.id}>
-                    <ShopProductCard product={product} index={i} priority={sectionIndex === 0 && i < 4} />
+                    <ShopProductCard product={product} index={i} priority={sectionIndex === 0 && i < 6 ? (i < 2 ? 'high' : true) : false} />
                   </li>
                 ))}
               </ProductGrid>

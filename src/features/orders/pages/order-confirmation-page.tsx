@@ -92,7 +92,7 @@ export function OrderConfirmationPage() {
         <ul className="flex flex-col gap-3">
           {o.lines.map((line) => (
             <li key={line.productId} className="flex items-center gap-3 text-body-sm">
-              <ProductImage src={line.image.src} alt="" className="size-12 shrink-0" />
+              <ProductImage src={line.image.src} alt="" sizes="48px" className="size-12 shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-fg-primary">{line.name}</span>
                 <span className="text-fg-muted">

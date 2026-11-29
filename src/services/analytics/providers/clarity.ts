@@ -1,4 +1,5 @@
 import type { AnalyticsProviderAdapter } from './types'
+import { loadScriptLater } from './load-script-later'
 
 type Clarity = ((...args: unknown[]) => void) & { q?: unknown[] }
 declare global {
@@ -22,10 +23,7 @@ export function createClarityProvider(projectId: string): AnalyticsProviderAdapt
           ;(clarity.q = clarity.q ?? []).push(args)
         }
         window.clarity = window.clarity ?? clarity
-        const script = document.createElement('script')
-        script.async = true
-        script.src = `https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`
-        document.head.appendChild(script)
+        loadScriptLater(`https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`)
         loaded = true
       }
       window.clarity?.('consent')

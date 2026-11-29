@@ -62,7 +62,7 @@ export function OrderReview({ contact, address, instructions, slot, lines }: Ord
           <ul className="mt-1 flex flex-col gap-2">
             {orderable.map((line) => (
               <li key={line.productId} className="flex items-center gap-3">
-                <ProductImage src={line.snapshot.image.src} alt="" className="size-10 shrink-0" />
+                <ProductImage src={line.snapshot.image.src} alt="" sizes="48px" className="size-10 shrink-0" />
                 <span className="min-w-0 flex-1 truncate text-fg-primary">
                   {line.snapshot.name} <span className="text-fg-muted">× {line.quantity}</span>
                 </span>

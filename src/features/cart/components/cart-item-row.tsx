@@ -25,6 +25,7 @@ export function CartItemRow({ line }: { line: CartSummaryLine }) {
       <ProductImage
         src={snapshot.image.src}
         alt={snapshot.image.alt}
+        sizes="80px"
         className={cn('size-18 shrink-0 sm:size-20', !available && 'opacity-50 grayscale')}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">

@@ -4,6 +4,7 @@ import { CheckoutLayout } from '@/app/layouts/checkout-layout'
 import { RootLayout } from '@/app/layouts/root-layout'
 import { ROUTES } from '@/config/routes'
 import type { CheckoutStepHandle } from '@/features/checkout/steps'
+import { ShopPage } from '@/features/products/pages/shop-page'
 import { RouteError } from './route-error'
 
 /** Route tree. Pages are lazy-loaded so each route ships only its own code. */
@@ -16,13 +17,8 @@ export const router = createBrowserRouter([
         path: '/',
         element: <RootLayout />,
         children: [
-          {
-            index: true,
-            lazy: async () => {
-              const { ShopPage } = await import('@/features/products/pages/shop-page')
-              return { Component: ShopPage }
-            },
-          },
+          // The shop is the landing page: bundled with the app (not lazy) so its products render without another round trip.
+          { index: true, Component: ShopPage },
           {
             path: 'search',
             lazy: async () => {

@@ -1,5 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 import type { Address } from '@/domain/models'
+import { useSessionStore } from '@/features/account/session-store'
 import { useLocationStore } from '@/features/location/location-store'
 import { fetchAddresses, fetchDeliverySlots, fetchPaymentMethods } from './api'
 
@@ -12,7 +13,11 @@ export const checkoutKeys = {
 export const addressesOptions = () =>
   queryOptions({ queryKey: checkoutKeys.addresses, queryFn: ({ signal }) => fetchAddresses(signal), staleTime: 5 * 60_000 })
 
-export const useAddresses = () => useQuery(addressesOptions())
+/** Saved addresses belong to an account: nothing is fetched for guests. */
+export function useAddresses() {
+  const signedIn = useSessionStore((s) => s.customer !== null)
+  return useQuery({ ...addressesOptions(), enabled: signedIn })
+}
 
 /** The delivery address in use: the shopper's choice, else their default. */
 export function useSelectedAddress(): { address: Address | null; isLoading: boolean; isError: boolean } {

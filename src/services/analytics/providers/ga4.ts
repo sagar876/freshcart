@@ -1,4 +1,5 @@
 import type { AnalyticsProviderAdapter } from './types'
+import { loadScriptLater } from './load-script-later'
 
 declare global {
   interface Window {
@@ -31,10 +32,7 @@ export function createGa4Provider(measurementId: string, debug: boolean): Analyt
       allow_ad_personalization_signals: false,
       ...(debug ? { debug_mode: true } : {}),
     })
-    const script = document.createElement('script')
-    script.async = true
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
-    document.head.appendChild(script)
+    loadScriptLater(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`)
     loaded = true
   }
 

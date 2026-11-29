@@ -58,7 +58,7 @@ export function OrderCard({ order, onRepeat, repeating, busy }: OrderCardProps) 
         <ul className="flex shrink-0 -space-x-2" aria-hidden="true">
           {shown.map((line) => (
             <li key={line.productId} className="size-11 overflow-hidden rounded-md border-2 border-surface bg-surface-subtle">
-              <ProductImage src={line.image.src} alt="" categoryId={line.categoryId as CategoryId} className="size-full" />
+              <ProductImage src={line.image.src} alt="" categoryId={line.categoryId as CategoryId} sizes="48px" className="size-full" />
             </li>
           ))}
         </ul>
