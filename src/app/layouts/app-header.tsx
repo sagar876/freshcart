@@ -1,8 +1,6 @@
-import { ReceiptText } from 'lucide-react'
-import { Link } from 'react-router'
 import { Container } from '@/components/layout/container'
-import { ROUTES } from '@/config/routes'
 import { Wordmark } from '@/components/shared/wordmark'
+import { AccountMenu } from '@/features/account/account-menu'
 import { CartIndicator } from '@/features/cart/cart-indicator'
 import { LocationSelector } from '@/features/location/location-selector'
 import { SearchEntry } from '@/features/search/search-entry'
@@ -24,16 +22,7 @@ export function AppHeader({ cartItemCount }: AppHeaderProps) {
         <div className="flex min-w-0 items-center gap-1 md:gap-4 lg:contents">
           <Wordmark className="hidden md:inline-flex lg:order-1" />
           <LocationSelector className="min-w-0 flex-1 lg:order-2 lg:max-w-72 lg:flex-initial" />
-          <Link
-            to={ROUTES.orders}
-            aria-label="Your orders"
-            className="inline-flex size-touch shrink-0 items-center justify-center rounded-md text-icon transition-colors transition-fast hover:bg-surface-subtle focus-ring lg:order-4 lg:h-control-md lg:w-auto lg:gap-2 lg:px-3 lg:text-button lg:text-fg-primary"
-          >
-            <ReceiptText aria-hidden="true" className="size-icon-lg lg:size-icon-md" />
-            <span aria-hidden="true" className="hidden lg:inline">
-              Orders
-            </span>
-          </Link>
+          <AccountMenu className="lg:order-4" />
           <CartIndicator itemCount={cartItemCount} className="lg:order-5" />
         </div>
         <SearchEntry className="pb-1 lg:order-3 lg:flex-1 lg:pb-0" />

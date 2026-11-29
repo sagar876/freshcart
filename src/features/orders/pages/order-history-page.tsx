@@ -6,6 +6,7 @@ import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton'
 import { ROUTES } from '@/config/routes'
 import { useSessionStore } from '@/features/account/session-store'
 import { SignInPrompt } from '@/features/account/sign-in-dialog'
+import { useSignOut } from '@/features/account/use-sign-out'
 import { getErrorMessage } from '@/lib/errors'
 import { useDocumentTitle } from '@/lib/use-document-title'
 import { OrderCard } from '../components/order-card'
@@ -16,7 +17,7 @@ import { useRepeatOrder } from '../repeat-order'
 export function OrderHistoryPage() {
   useDocumentTitle('Your orders')
   const customer = useSessionStore((s) => s.customer)
-  const signOut = useSessionStore((s) => s.signOut)
+  const signOut = useSignOut()
   const orders = useOrderHistory(customer?.id ?? null)
   const { repeat, pendingId } = useRepeatOrder()
 

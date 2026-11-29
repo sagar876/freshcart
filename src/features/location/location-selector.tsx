@@ -8,6 +8,9 @@ import { useAddresses, useSelectedAddress } from '@/features/checkout/queries'
 import { getErrorMessage } from '@/lib/errors'
 import { cn } from '@/lib/utils'
 import { LocationOptions } from './location-options'
+import { useSessionStore } from '@/features/account/session-store'
+import { SignInPrompt } from '@/features/account/sign-in-dialog'
+import { useCheckoutStore } from '@/features/checkout/checkout-store'
 import { useLocationStore } from './location-store'
 
 /**
@@ -19,6 +22,9 @@ export function LocationSelector({ className }: { className?: string }) {
   const { address, isLoading } = useSelectedAddress()
   const addresses = useAddresses()
   const select = useLocationStore((state) => state.select)
+  const signedIn = useSessionStore((s) => s.customer !== null)
+  // Guests have no saved addresses: show where their checkout address is, or just the city we serve.
+  const guestAddress = useCheckoutStore((s) => s.address)
 
   const handleSelect = (id: string) => {
     select(id)
@@ -39,7 +45,15 @@ export function LocationSelector({ className }: { className?: string }) {
           <span className="text-caption text-fg-muted">Delivering to</span>
           <span className="flex min-w-0 items-center gap-1">
             <span className="truncate text-h3 text-fg-primary">
-              {isLoading ? (
+              {!signedIn ? (
+                guestAddress ? (
+                  <>
+                    Your address<span className="text-body-sm font-normal text-fg-secondary"> · {guestAddress.area}</span>
+                  </>
+                ) : (
+                  'Dubai'
+                )
+              ) : isLoading ? (
                 <Skeleton className="inline-block h-4 w-32 align-middle" />
               ) : address ? (
                 <>
@@ -59,7 +73,14 @@ export function LocationSelector({ className }: { className?: string }) {
         <span className="sr-only">, change delivery location</span>
       </DialogTrigger>
       <DialogContent data-clarity-mask="True" title="Choose a delivery location" description="What we can deliver, and how fast, depends on your address.">
-        {addresses.isPending ? (
+        {!signedIn ? (
+          <div className="flex flex-col gap-4">
+            <p className="text-body-sm text-fg-secondary">
+              We deliver across Dubai. {guestAddress ? 'You can change your address at checkout.' : 'Add your address at checkout.'}
+            </p>
+            <SignInPrompt title="Have saved addresses?" description="Sign in to choose one of them." />
+          </div>
+        ) : addresses.isPending ? (
           <SkeletonGroup label="Loading saved addresses" className="flex flex-col gap-3">
             {Array.from({ length: 3 }, (_, i) => (
               <Skeleton key={i} className="h-24 w-full" />

@@ -90,7 +90,7 @@ function DialogContent({
         )}
         <DialogHeader title={title} description={description} hideTitle={hideTitle} hideClose={hideClose} />
         <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">{children}</div>
-        {footer ? <div className="flex flex-col gap-3 md:flex-row-reverse">{footer}</div> : null}
+        {footer ? <div className="flex flex-col gap-3 md:flex-row-reverse md:*:min-w-0 md:*:flex-1 md:*:basis-0">{footer}</div> : null}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )
@@ -112,7 +112,7 @@ function DialogHeader({ title, description, hideTitle = false, hideClose = false
         {hideTitle ? <VisuallyHidden.Root>{titleNode}</VisuallyHidden.Root> : titleNode}
         {hideClose ? null : (
           <DialogPrimitive.Close
-            className="-mr-2 ml-auto inline-flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-md text-icon hover:bg-surface-subtle focus-ring"
+            className="-mr-2 ml-auto inline-flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-md text-icon hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus"
             aria-label="Close"
           >
             <X aria-hidden="true" className="size-icon-lg" />
