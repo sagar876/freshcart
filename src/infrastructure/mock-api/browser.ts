@@ -11,7 +11,8 @@ export async function startMockApi(): Promise<void> {
   const config = readMockConfig(window.location, window.sessionStorage)
   const db = new MockDb(window.localStorage, config.reset)
   const worker = setupWorker(...createHandlers(db, config))
-  await worker.start({ onUnhandledFrame: 'bypass', quiet: true })
+  // freshcart-sw.js wraps MSW's worker so only /api/ requests reach it (see that file).
+  await worker.start({ onUnhandledFrame: 'bypass', quiet: true, serviceWorker: { url: '/freshcart-sw.js' } })
 
   // Dev console helpers: __freshcartMock.reset(), .scenarios, .config
   Object.assign(window, {

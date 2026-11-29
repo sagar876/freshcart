@@ -242,6 +242,11 @@
     outline-offset: var(--fc-space-2);
   }
 
+  /* Headings receive focus programmatically after navigation (RouteFocus); they aren't controls, so no ring. */
+  h1[tabindex='-1']:focus {
+    outline: none;
+  }
+
   /* Figma iconography: line icons with a 1.75px stroke. */
   svg.lucide {
     stroke-width: 1.75;

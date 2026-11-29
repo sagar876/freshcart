@@ -12,6 +12,7 @@ import { ROUTES } from '@/config/routes'
 import { formatMoney } from '@/domain/money'
 import { BillDetails } from '@/features/cart/components/bill-details'
 import { useCartSummary } from '@/features/cart/queries'
+import { isSavedCardExpired } from '@/domain/validation/card'
 import { getErrorMessage, isApiError } from '@/lib/errors'
 import { cn } from '@/lib/utils'
 import { useCheckoutStore } from '../checkout-store'
@@ -94,14 +95,27 @@ export function PaymentPage() {
         <fieldset disabled={step.busy} className="flex flex-col gap-3">
           <legend className="mb-3 text-h2 text-fg-primary">How would you like to pay?</legend>
           {step.methods.isPending && step.signedIn ? <Skeleton className="h-control-lg w-full" /> : null}
-          {step.savedCards.map((card) => (
-            <AddressRadioCard key={card.id} id={`pay-${card.id}`} name="payment-method" value={card.id} checked={step.choice === card.id} onChange={() => step.choose(card.id)}>
-              <span className="flex items-center gap-2 text-h3 text-fg-primary">
-                <CreditCard aria-hidden="true" className="size-icon-md text-icon-muted" /> {card.label} •• {card.last4}
-              </span>
-              <span className="text-body-sm text-fg-muted">Expires {card.expiry}</span>
-            </AddressRadioCard>
-          ))}
+          {step.savedCards.map((card) => {
+            const expired = isSavedCardExpired(card.expiry)
+            return (
+              <AddressRadioCard
+                key={card.id}
+                id={`pay-${card.id}`}
+                name="payment-method"
+                value={card.id}
+                checked={step.choice === card.id}
+                disabled={expired}
+                onChange={() => step.choose(card.id)}
+                unavailableReason={expired ? `This card expired (${card.expiry}), so it can't be used. Choose another way to pay, or add a new card.` : undefined}
+                optionName={`${card.label} ending ${card.last4}`}
+              >
+                <span className={cn('flex items-center gap-2 text-h3', expired ? 'text-fg-muted' : 'text-fg-primary')}>
+                  <CreditCard aria-hidden="true" className="size-icon-md text-icon-muted" /> {card.label} •• {card.last4}
+                </span>
+                <span className="text-body-sm text-fg-muted">{expired ? 'Expired' : 'Expires'} {card.expiry}</span>
+              </AddressRadioCard>
+            )
+          })}
           <AddressRadioCard id="pay-new-card" name="payment-method" value={NEW_CARD} checked={step.choice === NEW_CARD} onChange={() => step.choose(NEW_CARD)}>
             <span className="flex items-center gap-2 text-h3 text-fg-primary">
               {step.savedCards.length ? <Plus aria-hidden="true" className="size-icon-md text-icon-muted" /> : <CreditCard aria-hidden="true" className="size-icon-md text-icon-muted" />}

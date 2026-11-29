@@ -10,6 +10,9 @@ export interface DetailsDraft {
   /** Saved address chosen (signed-in customers), or 'new' to enter one. */
   addressChoice: string | 'new' | null
   saveAddress: boolean
+  /** One of DELIVERY_INSTRUCTION_PRESETS, or '' for none. */
+  instructionPreset: string
+  /** Free-text note for the driver, added after the preset. */
   instructions: string
 }
 
@@ -18,6 +21,7 @@ export const EMPTY_DETAILS_DRAFT: DetailsDraft = {
   address: { emirate: 'Dubai', area: '', street: '', building: '', unit: '' },
   addressChoice: null,
   saveAddress: true,
+  instructionPreset: '',
   instructions: '',
 }
 

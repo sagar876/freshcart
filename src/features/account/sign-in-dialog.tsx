@@ -13,7 +13,12 @@ import { useSessionStore } from './session-store'
  * Optional sign-in for returning customers (Figma: "Have an account?"). This
  * build signs in to a demo account; there are no passwords.
  */
-export function SignInPrompt() {
+interface SignInPromptProps {
+  title?: string
+  description?: string
+}
+
+export function SignInPrompt({ title = 'Have an account?', description = 'Sign in to use saved details — or just continue as a guest.' }: SignInPromptProps = {}) {
   const [open, setOpen] = useState(false)
   const signIn = useSessionStore((s) => s.signIn)
   const queryClient = useQueryClient()
@@ -30,8 +35,8 @@ export function SignInPrompt() {
     <div className="flex items-center gap-3 rounded-md border border-line-subtle bg-surface p-4">
       <UserRound aria-hidden="true" className="size-icon-md shrink-0 text-icon-muted" />
       <div className="flex min-w-0 flex-1 flex-col">
-        <p className="text-label text-fg-primary">Have an account?</p>
-        <p className="text-body-sm text-fg-muted">Sign in to use saved details — or just continue as a guest.</p>
+        <p className="text-label text-fg-primary">{title}</p>
+        <p className="text-body-sm text-fg-muted">{description}</p>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>

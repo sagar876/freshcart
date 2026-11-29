@@ -80,7 +80,7 @@ export function OrderConfirmationPage() {
           <span>
             <span className="block text-label text-fg-primary">{o.contact.name}</span>
             {o.address.building}, {o.address.street}, {o.address.area}, {o.address.city}
-            {o.instructions ? <span className="block text-fg-muted">Note for driver: {o.instructions}</span> : null}
+            {o.instructions ? <span className="block text-fg-muted">Delivery instructions: {o.instructions}</span> : null}
           </span>
         </p>
       </section>

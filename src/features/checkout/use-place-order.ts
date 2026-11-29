@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { CreateOrderRequest, DeclineReason, Order, PaymentInstrument, PaymentResult } from '@/domain/models'
 import type { CardFormValues } from '@/domain/validation/card'
+import { useSessionStore } from '@/features/account/session-store'
 import { useCartStore } from '@/features/cart/cart-store'
 import { cartKeys, useCartQuote } from '@/features/cart/queries'
 import { orderKeys } from '@/features/orders/queries'
@@ -97,6 +98,7 @@ export function usePlaceOrder({ onConfirmed }: PlaceOrderOptions = {}) {
       // Clear the cart only once the order is confirmed.
       useCartStore.getState().clear()
       void queryClient.invalidateQueries({ queryKey: productKeys.all })
+      void queryClient.invalidateQueries({ queryKey: [...orderKeys.all, 'history'] })
     } else if (outcome.status === 'declined' || outcome.status === 'cancelled') {
       // A new attempt (e.g. with another card) needs a fresh payment key.
       checkout.rotatePaymentKey()
@@ -120,6 +122,7 @@ export function usePlaceOrder({ onConfirmed }: PlaceOrderOptions = {}) {
         })
       }
 
+      const customerId = useSessionStore.getState().customer?.id
       const orderable = new Map(quote.breakdown.lines.map((l) => [l.productId, l.quantity]))
       const content: Omit<CreateOrderRequest, 'idempotencyKey'> = {
         lines: cart.lines.filter((l) => orderable.has(l.productId)).map((l) => ({ productId: l.productId, quantity: orderable.get(l.productId) ?? l.quantity })),
@@ -130,6 +133,8 @@ export function usePlaceOrder({ onConfirmed }: PlaceOrderOptions = {}) {
         paymentType: choice.kind === 'cash_on_delivery' ? 'cash_on_delivery' : 'online',
         ...(cart.promoCode ? { promoCode: cart.promoCode } : {}),
         expectedTotal: quote.breakdown.total,
+        // Signed-in orders appear in the customer's order history.
+        ...(customerId ? { customerId } : {}),
       }
       const order = await createOrder({ ...content, idempotencyKey: `${checkout.checkoutNonce}:${stableHash(JSON.stringify(content))}` })
       checkout.setPendingOrder(order.id)

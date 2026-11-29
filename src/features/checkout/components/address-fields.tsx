@@ -2,7 +2,8 @@ import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
-import { DELIVERY_AREAS, EMIRATES } from '@/domain/rules/delivery-zone'
+import { InfoTip } from '@/components/ui/info-tip'
+import { DELIVERY_AREAS, DELIVERY_EMIRATE, EMIRATES } from '@/domain/rules/delivery-zone'
 import { FIELD_IDS, type DetailsFormValues } from '../details-form'
 
 interface AddressFieldsProps {
@@ -14,16 +15,26 @@ interface AddressFieldsProps {
 export function AddressFields({ register, errors }: AddressFieldsProps) {
   return (
     <div className="flex flex-col gap-5">
-      <FormField label="Emirate" id={FIELD_IDS['address.emirate']} error={errors?.emirate?.message}>
+      <FormField
+        label="Emirate"
+        hint={`We deliver in ${DELIVERY_EMIRATE} only for now`}
+        id={FIELD_IDS['address.emirate']}
+        error={errors?.emirate?.message}
+        labelAddon={
+          <InfoTip label="Why can't I choose other emirates?">
+            FreshCart delivers from Dubai stores only, so other emirates can't be chosen yet.
+          </InfoTip>
+        }
+      >
         <NativeSelect autoComplete="address-level1" {...register('address.emirate')}>
           {EMIRATES.map((e) => (
-            <option key={e} value={e}>
-              {e}
+            <option key={e} value={e} disabled={e !== DELIVERY_EMIRATE}>
+              {e === DELIVERY_EMIRATE ? e : `${e} (not delivered yet)`}
             </option>
           ))}
         </NativeSelect>
       </FormField>
-      <FormField label="Area" hint="Start typing and choose from the list" id={FIELD_IDS['address.area']} error={errors?.area?.message}>
+      <FormField label="Area" hint="Start typing and choose from the list of areas we deliver to" id={FIELD_IDS['address.area']} error={errors?.area?.message}>
         <Input list="freshcart-delivery-areas" autoComplete="address-level3" enterKeyHint="next" {...register('address.area')} />
       </FormField>
       <datalist id="freshcart-delivery-areas">

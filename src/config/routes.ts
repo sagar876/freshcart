@@ -3,6 +3,7 @@ export const ROUTES = {
   home: '/',
   search: '/search',
   cart: '/cart',
+  orders: '/orders',
   checkout: '/checkout',
   checkoutDetails: '/checkout/details',
   checkoutDeliveryTime: '/checkout/delivery-time',

@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router'
 import type { PaymentMethod } from '@/domain/models'
-import { CardFormSchema, type CardFormValues } from '@/domain/validation/card'
+import { CardFormSchema, isSavedCardExpired, type CardFormValues } from '@/domain/validation/card'
 import { useSessionStore } from '@/features/account/session-store'
-import { announce } from '@/lib/announce'
+import { notify } from '@/components/ui/toast'
 import { isApiError, toAppError } from '@/lib/errors'
 import { env } from '@/config/env'
 import { isAnalyticsAllowed, useConsentStore } from '@/features/consent/consent-store'
@@ -15,7 +15,7 @@ import { orderLineItem } from '@/services/analytics/items'
 import { recordOrderInProfile } from '@/services/analytics/visitor-profile'
 import { trackPurchase, trackValidationFailed, useCheckoutEcommerce } from './checkout-analytics'
 import { useCheckoutStore } from './checkout-store'
-import { CARD_FIELD_ERRORS } from './payment-messages'
+import { CARD_FIELD_ERRORS, DECLINE_MESSAGES } from './payment-messages'
 import { usePaymentMethods } from './queries'
 import { usePlaceOrder, type PaymentChoice, type PlaceOrderOutcome } from './use-place-order'
 
@@ -33,8 +33,10 @@ export function usePaymentStep() {
   const storedChoice = useCheckoutStore((s) => s.paymentMethodId)
 
   const savedCards = signedIn ? (methods.data?.filter((m): m is Extract<PaymentMethod, { type: 'card' }> => m.type === 'card') ?? []) : []
-  const defaultChoice = savedCards.find((c) => c.isDefault)?.id ?? NEW_CARD
-  const choice = storedChoice && (storedChoice === NEW_CARD || storedChoice === APPLE_PAY || storedChoice === CASH_ON_DELIVERY || savedCards.some((c) => c.id === storedChoice)) ? storedChoice : defaultChoice
+  // Expired saved cards are shown but can't be chosen, so they're never the default either.
+  const usableCards = savedCards.filter((c) => !isSavedCardExpired(c.expiry))
+  const defaultChoice = usableCards.find((c) => c.isDefault)?.id ?? usableCards[0]?.id ?? NEW_CARD
+  const choice = storedChoice && (storedChoice === NEW_CARD || storedChoice === APPLE_PAY || storedChoice === CASH_ON_DELIVERY || usableCards.some((c) => c.id === storedChoice)) ? storedChoice : defaultChoice
 
   const cardForm = useForm<CardFormValues>({ resolver: zodResolver(CardFormSchema), defaultValues: EMPTY_CARD, mode: 'onTouched', reValidateMode: 'onChange' })
 
@@ -54,6 +56,11 @@ export function usePaymentStep() {
 
   const { place, verify } = usePlaceOrder({
     onConfirmed: (order) => {
+      notify({
+        id: 'payment-outcome',
+        tone: 'success',
+        message: paymentType === 'cash_on_delivery' ? `Order ${order.number} placed` : `Payment successful. Order ${order.number} placed`,
+      })
       trackPurchase({
         orderNumber: order.number,
         breakdown: order.breakdown,
@@ -106,12 +113,13 @@ export function usePaymentStep() {
         return
       case 'declined':
         trackFailure(outcome.reason)
-        announce('Payment declined. You have not been charged.')
+        // Also shown beside the payment options; the toast makes sure it's seen from the bottom Pay button.
+        notify({ id: 'payment-outcome', tone: 'error', message: `${DECLINE_MESSAGES[outcome.reason].title}. You have not been charged.` })
         return
       case 'cancelled':
         trackFailure('cancelled_at_bank')
         setNotice('cancelled')
-        announce('Payment cancelled. You have not been charged.')
+        notify({ id: 'payment-outcome', message: 'Payment cancelled. You have not been charged.' })
         return
     }
   }

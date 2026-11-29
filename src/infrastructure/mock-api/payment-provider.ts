@@ -42,7 +42,7 @@ export function tokenizeCard(request: CardTokenRequest): PaymentToken {
     throw new MockApiError(402, 'expired_card', 'This card has expired. Use a different card.')
   }
   const brand = detectBrand(number)
-  if (digitsOnly(request.cvc).length !== (brand === 'amex' ? 4 : 3)) {
+  if (!/^\d{3}$/.test(request.cvc.trim())) {
     throw new MockApiError(402, 'invalid_cvc', 'Check the security code on the back of your card.')
   }
   const token = `tok_${(++sequence).toString(36)}_${Date.now().toString(36)}`

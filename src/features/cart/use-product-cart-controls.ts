@@ -2,7 +2,6 @@ import { useCallback } from 'react'
 import { notify } from '@/components/ui/toast'
 import type { Product } from '@/domain/models'
 import { MAX_QUANTITY_PER_PRODUCT } from '@/domain/rules/inventory'
-import { announce } from '@/lib/announce'
 import { analytics } from '@/services/analytics/analytics-service'
 import { ecommerce, productItem } from '@/services/analytics/items'
 import { selectQuantity, useCartStore } from './cart-store'
@@ -35,7 +34,7 @@ export function useProductCartControls(product: Product): ProductCartControls {
     addItem(product, 1)
     const next = useCartStore.getState().lines.find((l) => l.productId === product.id)?.quantity ?? 0
     if (next > 0) {
-      announce(`${product.name} added to cart. ${next} in cart.`)
+      notify({ id: `cart-${product.id}`, tone: 'success', message: `${product.name} added to your cart` })
       analytics.track('product_added_to_cart', { ...ecommerce([productItem(product, 1)]), source: 'listing' })
     }
   }, [product])
@@ -43,7 +42,7 @@ export function useProductCartControls(product: Product): ProductCartControls {
   const increment = useCallback(() => {
     useCartStore.getState().increment(product)
     const next = useCartStore.getState().lines.find((l) => l.productId === product.id)?.quantity ?? 0
-    announce(`${product.name}: ${next} in cart.`)
+    notify({ id: `cart-${product.id}`, message: `${product.name}: ${next} in your cart` })
     analytics.track('product_quantity_updated', { ...ecommerce([productItem(product, 1)]), source: 'listing', quantity_delta: 1, new_quantity: next })
   }, [product])
 
@@ -57,13 +56,13 @@ export function useProductCartControls(product: Product): ProductCartControls {
       new_quantity: Math.max(0, before - 1),
     })
     if (before <= 1) {
-      announce(`${product.name} removed from cart.`)
       notify({
+        id: `cart-${product.id}`,
         message: `${product.name} removed from your cart`,
         action: { label: 'Undo', onClick: () => useCartStore.getState().addItem(product, 1) },
       })
     } else {
-      announce(`${product.name}: ${before - 1} in cart.`)
+      notify({ id: `cart-${product.id}`, message: `${product.name}: ${before - 1} in your cart` })
     }
   }, [product])
 

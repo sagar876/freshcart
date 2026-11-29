@@ -28,22 +28,22 @@ export function dubaiParts(instant: Date): DubaiParts {
   }
 }
 
-function dubaiInstant(date: string, hour: number, minute = 0): Date {
+export function dubaiInstant(date: string, hour: number, minute = 0): Date {
   return new Date(`${date}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00+04:00`)
 }
 
-function toDubaiIso(instant: Date): string {
+export function toDubaiIso(instant: Date): string {
   const p = dubaiParts(instant)
   return `${p.date}T${String(p.hour).padStart(2, '0')}:${String(p.minute).padStart(2, '0')}:00+04:00`
 }
 
-function addDays(date: string, days: number): string {
+export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + days)
   return d.toISOString().slice(0, 10)
 }
 
-function hourLabel(hour: number): string {
+export function hourLabel(hour: number): string {
   const h = hour % 12 === 0 ? 12 : hour % 12
   return `${h} ${hour < 12 ? 'am' : 'pm'}`
 }

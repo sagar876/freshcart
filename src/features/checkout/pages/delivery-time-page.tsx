@@ -1,6 +1,6 @@
-import { CalendarX2, MapPin } from 'lucide-react'
+import { CalendarX2, CircleAlert, MapPin } from 'lucide-react'
 import { useDocumentTitle } from '@/lib/use-document-title'
-import type { FormEvent } from 'react'
+import { useEffect, useRef, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -17,6 +17,7 @@ import { dayParts } from '../format'
 import { useDeliveryTimeStep, type SoldOutNotice } from '../use-delivery-time-step'
 
 const FORM_ID = 'checkout-delivery-time-form'
+const MISSING_ID = 'delivery-time-missing'
 const ACTION_LABEL = 'Continue to payment'
 
 function SlotsSkeleton() {
@@ -24,7 +25,7 @@ function SlotsSkeleton() {
     <SkeletonGroup label="Loading delivery times" className="flex flex-col gap-4">
       <div className="flex gap-2 overflow-hidden">
         {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-[4.75rem] w-16 shrink-0" />
+          <Skeleton key={i} className="h-[4.75rem] w-20 shrink-0" />
         ))}
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -66,11 +67,23 @@ export function DeliveryTimePage() {
   const step = useDeliveryTimeStep()
   const { breakdown } = useCartSummary()
   const deliveryFee = breakdown.fees.find((f) => f.kind === 'delivery')
+  const missingRef = useRef<HTMLParagraphElement>(null)
+
+  // Each Continue without a time brings the error into view and moves focus to it, wherever the shopper is on the page.
+  useEffect(() => {
+    if (step.missingChoice === 0) return
+    const el = missingRef.current
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+    el.focus({ preventScroll: true })
+  }, [step.missingChoice])
 
   if (!step.address) return <Navigate to={ROUTES.checkoutDetails} replace />
 
   const { address, slots, days, shownDay } = step
   const allFull = slots.isSuccess && !firstOpenDay(days)
+  const showMissing = step.missingChoice > 0 && !step.heldSlotId
 
   const stateOf = (slotId: string, available: boolean): SlotCardState => {
     if (step.holdingSlotId === slotId) return 'holding'
@@ -81,7 +94,7 @@ export function DeliveryTimePage() {
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
-    step.confirm.mutate()
+    step.continueToPayment()
   }
 
   const chooseAlternative = (slot: SoldOutNotice['alternatives'][number]) => {
@@ -102,10 +115,10 @@ export function DeliveryTimePage() {
         <MapPin aria-hidden="true" className="mt-0.5 size-icon-md shrink-0 text-fg-brand" />
         <div className="flex min-w-0 flex-1 flex-col text-body-sm">
           <span className="text-caption text-fg-muted">Delivering to</span>
-          <span className="truncate text-label text-fg-primary">
+          <span className="text-label break-words text-fg-primary">
             {address.building}, {address.street}
           </span>
-          <span className="truncate text-fg-secondary">
+          <span className="break-words text-fg-secondary">
             {address.area}, {address.city}
           </span>
         </div>
@@ -158,9 +171,23 @@ export function DeliveryTimePage() {
           </div>
         ) : (
           <>
+            {showMissing ? (
+              <p
+                ref={missingRef}
+                id={MISSING_ID}
+                tabIndex={-1}
+                className="flex items-start gap-2 rounded-md border border-error-border bg-error-bg p-4 text-body-sm text-error-fg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
+              >
+                <CircleAlert aria-hidden="true" className="mt-0.5 size-icon-md shrink-0" />
+                <span>
+                  <span className="block text-label">Choose a delivery time to continue</span>
+                  Pick a day, then tap one of the times below.
+                </span>
+              </p>
+            ) : null}
             <DateStrip days={days} selectedDate={step.shownDate} onSelect={step.chooseDate} />
             {shownDay ? (
-              <fieldset className="flex flex-col gap-3">
+              <fieldset className="flex flex-col gap-3" aria-describedby={showMissing ? MISSING_ID : undefined}>
                 <legend className="mb-3 text-h2 text-fg-primary">
                   {shownDay.label === 'Today' || shownDay.label === 'Tomorrow' ? `${shownDay.label}, ` : ''}
                   {dayParts(shownDay.date).full}
@@ -175,11 +202,6 @@ export function DeliveryTimePage() {
           </>
         )}
 
-        {step.needsChoice && !step.heldSlotId ? (
-          <p role="alert" className="text-body-sm text-error-fg">
-            Choose a delivery time to continue.
-          </p>
-        ) : null}
         {step.holdError ? (
           <Alert tone="error" title="We couldn't reserve that time">
             {getErrorMessage(step.holdError)}

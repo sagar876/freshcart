@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { Resolver } from 'react-hook-form'
 import { z } from 'zod'
-import { AddressFieldsSchema, ContactSchema, DeliveryInstructionsSchema } from '@/domain/validation/contact-address'
+import { AddressFieldsSchema, ContactSchema, DeliveryInstructionPresetSchema, DeliveryInstructionsSchema } from '@/domain/validation/contact-address'
 
 const base = {
   contact: ContactSchema,
   saveAddress: z.boolean(),
+  instructionPreset: DeliveryInstructionPresetSchema,
   instructions: DeliveryInstructionsSchema,
 }
 
@@ -52,6 +53,7 @@ export const FIELD_IDS = {
   'address.street': 'details-street',
   'address.building': 'details-building',
   'address.unit': 'details-unit',
+  instructionPreset: 'details-instruction-preset',
   instructions: 'details-instructions',
 } as const
 
@@ -67,5 +69,6 @@ export const FIELD_LABELS: Record<FieldPath, string> = {
   'address.street': 'Street',
   'address.building': 'Building or villa',
   'address.unit': 'Apartment or floor',
-  instructions: 'Delivery instructions',
+  instructionPreset: 'Delivery instruction',
+  instructions: 'Note for the driver',
 }

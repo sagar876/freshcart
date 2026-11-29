@@ -27,7 +27,6 @@ const TEST_CARDS = [
  */
 export function CardFields({ register, setValue, errors, number }: CardFieldsProps) {
   const brand = BRAND_LABEL[detectBrand(number)]
-  const cvcDigits = detectBrand(number) === 'amex' ? 4 : 3
   const format = (name: 'number' | 'expiry', formatter: (v: string) => string) =>
     register(name, {
       onChange: (event: { target: HTMLInputElement }) =>
@@ -51,8 +50,8 @@ export function CardFields({ register, setValue, errors, number }: CardFieldsPro
         <FormField label="Expiry date" hint="MM / YY" id="card-expiry" error={errors.expiry?.message}>
           <Input inputMode="numeric" autoComplete="cc-exp" maxLength={7} enterKeyHint="next" {...format('expiry', formatExpiry)} />
         </FormField>
-        <FormField label="Security code" hint={`${cvcDigits} digits${cvcDigits === 4 ? ' on the front' : ' on the back'}`} id="card-cvc" error={errors.cvc?.message}>
-          <Input inputMode="numeric" autoComplete="cc-csc" maxLength={4} enterKeyHint="next" {...register('cvc')} />
+        <FormField label="Security code" hint="3 digits on the back of your card" id="card-cvc" error={errors.cvc?.message}>
+          <Input inputMode="numeric" autoComplete="cc-csc" maxLength={3} enterKeyHint="next" {...register('cvc')} />
         </FormField>
       </div>
       <FormField label="Name on card" id="card-name" error={errors.name?.message}>

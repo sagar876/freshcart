@@ -6,6 +6,8 @@ import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { FormField } from '@/components/ui/form-field'
 import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { DELIVERY_INSTRUCTION_PRESETS } from '@/domain/validation/contact-address'
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton'
 import { useSessionStore } from '@/features/account/session-store'
 import { SignInPrompt } from '@/features/account/sign-in-dialog'
@@ -52,6 +54,7 @@ export function DetailsPage() {
       address: draft.address,
       addressChoice: draft.addressChoice ?? 'new',
       saveAddress: draft.saveAddress,
+      instructionPreset: (draft.instructionPreset ?? '') as DetailsFormValues['instructionPreset'],
       instructions: draft.instructions,
     }),
     // Only on first render: later changes flow from the form into the draft, not back.
@@ -179,6 +182,8 @@ export function DetailsPage() {
                     checked={addressChoice === address.id}
                     disabled={!address.deliverable}
                     unavailableNote={address.deliverable ? undefined : 'Outside our delivery area'}
+                    unavailableReason={address.deliverable ? undefined : `We don't deliver to ${address.area} yet, so this address can't be chosen. Choose another address or add a new one.`}
+                    optionName={address.label}
                     {...register('addressChoice')}
                   >
                     <span className={cn('text-h3', address.deliverable ? 'text-fg-primary' : 'text-fg-muted')}>{address.label}</span>
@@ -212,15 +217,31 @@ export function DetailsPage() {
           ) : null}
         </fieldset>
 
-        <FormField
-          label="Delivery instructions"
-          optional
-          hint="For example: leave with the security desk"
-          id={FIELD_IDS.instructions}
-          error={formState.errors.instructions?.message}
-        >
-          <Input autoComplete="off" enterKeyHint="done" {...register('instructions')} />
-        </FormField>
+        <fieldset className="flex flex-col gap-4">
+          <legend className="mb-1 text-h2 text-fg-primary">
+            Delivery instructions <span className="text-body-lg text-fg-muted">(optional)</span>
+          </legend>
+          <p className="-mt-2 text-body-sm text-fg-secondary">Tell the driver how to hand over your order. Choose an option, add a note, or both.</p>
+          <FormField label="Instruction" optional id={FIELD_IDS.instructionPreset} error={formState.errors.instructionPreset?.message}>
+            <NativeSelect {...register('instructionPreset')}>
+              <option value="">No preference</option>
+              {DELIVERY_INSTRUCTION_PRESETS.map((preset) => (
+                <option key={preset} value={preset}>
+                  {preset}
+                </option>
+              ))}
+            </NativeSelect>
+          </FormField>
+          <FormField
+            label="Note for the driver"
+            optional
+            hint="For example: gate code, landmark or which entrance to use"
+            id={FIELD_IDS.instructions}
+            error={formState.errors.instructions?.message}
+          >
+            <Input autoComplete="off" enterKeyHint="done" maxLength={200} {...register('instructions')} />
+          </FormField>
+        </fieldset>
 
         {step.isError && !isApiError(step.error, 'address_not_deliverable') ? (
           <Alert tone="error" title="We couldn't save your details">

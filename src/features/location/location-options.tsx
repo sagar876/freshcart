@@ -23,6 +23,8 @@ export function LocationOptions({ addresses, selectedId, onSelect }: LocationOpt
           disabled={!address.deliverable}
           onChange={() => onSelect(address.id)}
           unavailableNote={address.deliverable ? undefined : 'Outside our delivery area'}
+                    unavailableReason={address.deliverable ? undefined : `We don't deliver to ${address.area} yet, so this address can't be chosen. Choose another address.`}
+                    optionName={address.label}
         >
           <span className={cn('text-h3', address.deliverable ? 'text-fg-primary' : 'text-fg-muted')}>{address.label}</span>
           <span className="text-body-sm text-fg-secondary">

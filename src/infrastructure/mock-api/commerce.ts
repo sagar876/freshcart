@@ -15,7 +15,8 @@ import type {
 import { priceCart } from '@/domain/pricing/price-cart'
 import { isDeliverable } from '@/domain/rules/delivery-zone'
 import { findProduct } from './catalog'
-import { ADDRESS_SEEDS, DECLINING_METHODS, PAYMENT_METHOD_SEEDS } from './data/customer'
+import { ADDRESS_SEEDS, DECLINING_METHODS, DEMO_CUSTOMER, PAYMENT_METHOD_SEEDS } from './data/customer'
+import { pastOrders } from './data/past-orders'
 import type { MockDb } from './db'
 import { MockApiError } from './errors'
 import { redeemToken, type ProviderOutcome } from './payment-provider'
@@ -146,6 +147,7 @@ export function createOrder(request: CreateOrderRequest, db: MockDb, now: Date, 
     instructions: request.instructions,
     slot,
     payment: cashOnDelivery ? { type: 'cash_on_delivery', label: 'Cash on delivery' } : null,
+    ...(request.customerId ? { customerId: request.customerId } : {}),
   }
 
   db.update((s) => {
@@ -158,10 +160,16 @@ export function createOrder(request: CreateOrderRequest, db: MockDb, now: Date, 
   return order
 }
 
-export function getOrder(orderId: string, db: MockDb): Order {
-  const order = db.data.orders[orderId]
+export function getOrder(orderId: string, db: MockDb, now: Date = new Date()): Order {
+  const order = db.data.orders[orderId] ?? pastOrders(DEMO_CUSTOMER.id, now).find((o) => o.id === orderId)
   if (!order) throw new MockApiError(404, 'not_found', 'Order not found.')
   return order
+}
+
+/** A customer's orders, newest first: their earlier (seeded) orders plus any placed in this demo. */
+export function listOrders(customerId: string, db: MockDb, now: Date): Order[] {
+  const placed = Object.values(db.data.orders).filter((o) => o.customerId === customerId)
+  return [...placed, ...pastOrders(customerId, now)].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
 function payableOrder(orderId: string, db: MockDb): Order {

@@ -1,4 +1,5 @@
 import { ChevronRight, ChevronUp } from 'lucide-react'
+import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 import { formatMoney } from '@/domain/money'
@@ -15,6 +16,20 @@ interface CheckoutActionBarProps {
   loadingText?: string
 }
 
+/** Keeps toasts above the fixed bar on phones and tablets (the bar is hidden on laptops). */
+function useLiftToasts() {
+  useEffect(() => {
+    if (!window.matchMedia('(width < 64rem)').matches) return undefined
+    const root = document.documentElement.style
+    root.setProperty('--fc-toast-offset-bottom', '112px')
+    root.setProperty('--fc-toast-offset-bottom-mobile', '104px')
+    return () => {
+      root.removeProperty('--fc-toast-offset-bottom')
+      root.removeProperty('--fc-toast-offset-bottom-mobile')
+    }
+  }, [])
+}
+
 /**
  * Figma "Bottom action bar" for checkout steps (phones and tablets): the total —
  * tap it for the full bill — next to the step's one primary action.
@@ -22,6 +37,7 @@ interface CheckoutActionBarProps {
 export function CheckoutActionBar({ label, shortLabel, form, loading = false, loadingText }: CheckoutActionBarProps) {
   const rest = shortLabel && label.startsWith(shortLabel) ? label.slice(shortLabel.length) : null
   const { breakdown, isConfirming } = useCartSummary()
+  useLiftToasts()
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line-subtle bg-surface-elevated px-4 pt-3 pb-[max(var(--fc-space-12),env(safe-area-inset-bottom))] shadow-sticky lg:hidden">
       <div className="mx-auto flex max-w-[45rem] items-center gap-3">

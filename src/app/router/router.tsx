@@ -24,10 +24,24 @@ export const router = createBrowserRouter([
             },
           },
           {
+            path: 'search',
+            lazy: async () => {
+              const { SearchPage } = await import('@/features/search/search-page')
+              return { Component: SearchPage }
+            },
+          },
+          {
             path: 'cart',
             lazy: async () => {
               const { CartPage } = await import('@/features/cart/pages/cart-page')
               return { Component: CartPage }
+            },
+          },
+          {
+            path: 'orders',
+            lazy: async () => {
+              const { OrderHistoryPage } = await import('@/features/orders/pages/order-history-page')
+              return { Component: OrderHistoryPage }
             },
           },
           {

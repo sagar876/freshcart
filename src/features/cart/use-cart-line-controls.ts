@@ -1,7 +1,6 @@
 import { useCallback } from 'react'
 import { notify } from '@/components/ui/toast'
 import { MAX_QUANTITY_PER_PRODUCT } from '@/domain/rules/inventory'
-import { announce } from '@/lib/announce'
 import { analytics } from '@/services/analytics/analytics-service'
 import { cartLineItem, ecommerce } from '@/services/analytics/items'
 import { useCartStore } from './cart-store'
@@ -18,9 +17,9 @@ export function useCartLineControls(line: CartSummaryLine) {
     const removed = lines[index]
     if (!removed) return
     removeItem(productId)
-    announce(`${name} removed from cart.`)
     analytics.track('cart_item_removed', { ...ecommerce([cartLineItem(removed)]), source: 'cart' })
     notify({
+      id: `cart-${productId}`,
       message: `${name} removed from your cart`,
       action: { label: 'Undo', onClick: () => restoreLine(removed, index) },
     })
@@ -30,8 +29,8 @@ export function useCartLineControls(line: CartSummaryLine) {
     const current = useCartStore.getState().lines.find((l) => l.productId === productId)?.quantity ?? 0
     useCartStore.getState().setQuantity(productId, current + 1, maxOrderQuantity)
     const next = Math.min(current + 1, maxOrderQuantity)
-    announce(`${name}: ${next} in cart.`)
     if (next > current) {
+      notify({ id: `cart-${productId}`, message: `${name}: quantity updated to ${next}` })
       analytics.track('cart_quantity_updated', { ...ecommerce([cartLineItem(line, 1)]), source: 'cart', quantity_delta: 1, new_quantity: next })
     }
   }, [productId, name, maxOrderQuantity, line])
@@ -43,7 +42,7 @@ export function useCartLineControls(line: CartSummaryLine) {
       return
     }
     useCartStore.getState().setQuantity(productId, current - 1, maxOrderQuantity)
-    announce(`${name}: ${current - 1} in cart.`)
+    notify({ id: `cart-${productId}`, message: `${name}: quantity updated to ${current - 1}` })
     analytics.track('cart_quantity_updated', { ...ecommerce([cartLineItem(line, 1)]), source: 'cart', quantity_delta: -1, new_quantity: current - 1 })
   }, [productId, name, maxOrderQuantity, remove, line])
 

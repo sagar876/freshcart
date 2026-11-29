@@ -4,10 +4,12 @@ import { Link } from 'react-router'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/config/routes'
+import { checkoutNavState } from '@/features/checkout/steps'
 import { formatMoney } from '@/domain/money'
 import { BillDetails } from '../components/bill-details'
 import { CartItemRow } from '../components/cart-item-row'
 import { CartNotices } from '../components/cart-notices'
+import { RepeatOrderNotice } from '@/features/orders/components/repeat-order-notice'
 import { useCartSummary, type CartSummary } from '../queries'
 import { useTrackCartView } from '../use-cart-analytics'
 
@@ -38,7 +40,7 @@ function CheckoutAction({ summary, describedById, compact = false }: { summary: 
   if (summary.canCheckout) {
     return (
       <Button asChild size="lg" fullWidth>
-        <Link to={ROUTES.checkout}>
+        <Link to={ROUTES.checkoutDetails} state={checkoutNavState('cart')}>
           {label} <ChevronRight aria-hidden="true" />
         </Link>
       </Button>
@@ -81,6 +83,7 @@ export function CartPage() {
       ) : (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
           <div className="flex flex-col gap-4">
+            <RepeatOrderNotice />
             <CartNotices />
             {summary.isError ? (
               <Alert

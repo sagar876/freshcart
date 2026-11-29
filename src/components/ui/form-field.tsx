@@ -25,6 +25,8 @@ interface FormFieldProps {
   /** Stable id for the control (e.g. so an error summary can link to it). */
   id?: string
   className?: string
+  /** Small control shown beside the label, e.g. an (i) explanation. */
+  labelAddon?: ReactNode
   children: ReactNode
 }
 
@@ -32,7 +34,7 @@ interface FormFieldProps {
  * Figma "Form field": persistent label above the input, optional hint, and an
  * error shown with icon + text (never colour alone).
  */
-export function FormField({ label, hint, error, optional = false, id: idProp, className, children }: FormFieldProps) {
+export function FormField({ label, hint, error, optional = false, id: idProp, className, labelAddon, children }: FormFieldProps) {
   const generatedId = useId()
   const id = idProp ?? generatedId
   const hintId = hint ? `${id}-hint` : undefined
@@ -42,10 +44,20 @@ export function FormField({ label, hint, error, optional = false, id: idProp, cl
   return (
     <FormFieldContext.Provider value={{ id, describedBy, invalid: Boolean(error), required: !optional }}>
       <div className={cn('flex flex-col gap-2', className)}>
-        <label htmlFor={id} className="text-label text-fg-primary">
-          {label}
-          {optional ? <span className="font-normal text-fg-muted"> (optional)</span> : null}
-        </label>
+        {labelAddon ? (
+          <div className="-my-3 flex items-center justify-between gap-2">
+            <label htmlFor={id} className="text-label text-fg-primary">
+              {label}
+              {optional ? <span className="font-normal text-fg-muted"> (optional)</span> : null}
+            </label>
+            {labelAddon}
+          </div>
+        ) : (
+          <label htmlFor={id} className="text-label text-fg-primary">
+            {label}
+            {optional ? <span className="font-normal text-fg-muted"> (optional)</span> : null}
+          </label>
+        )}
         {hint ? (
           <p id={hintId} className="-mt-1 text-body-sm text-fg-muted">
             {hint}

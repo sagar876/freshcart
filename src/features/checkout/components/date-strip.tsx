@@ -29,7 +29,7 @@ export function DateStrip({ days, selectedDate, onSelect }: DateStripProps) {
             <label
               key={day.date}
               className={cn(
-                'relative flex min-h-[4.75rem] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border text-center transition-colors transition-fast',
+                'relative flex min-h-[4.75rem] w-20 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border px-2 py-2 text-center transition-colors transition-fast',
                 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-line-focus',
                 full
                   ? 'cursor-not-allowed border-transparent bg-surface-subtle'

@@ -61,27 +61,36 @@ export function isExpired(expiry: { month: number; year: number }, now: Date = n
   return new Date(expiry.year, expiry.month, 1) <= now
 }
 
+/** A saved card's "MM/YY" expiry has passed. */
+export function isSavedCardExpired(expiry: string, now: Date = new Date()): boolean {
+  const parsed = parseExpiry(expiry)
+  return parsed ? isExpired(parsed, now) : false
+}
+
+// Each field is checked on its own, so all card problems are shown together on the first attempt.
 export const CardFormSchema = z
   .object({
-    number: z.string().min(1, 'Enter your card number'),
-    expiry: z.string().min(1, 'Enter the expiry date'),
-    cvc: z.string().min(1, 'Enter the security code'),
+    number: z
+      .string()
+      .min(1, 'Enter your card number')
+      .refine((value) => {
+        const digits = digitsOnly(value)
+        return !value || (digits.length >= 13 && luhnValid(digits))
+      }, 'Check your card number — it looks mistyped'),
+    expiry: z
+      .string()
+      .min(1, 'Enter the expiry date')
+      .superRefine((value, ctx) => {
+        if (!value) return
+        const expiry = parseExpiry(value)
+        if (!expiry) ctx.addIssue({ code: 'custom', message: 'Enter the expiry date as MM / YY' })
+        else if (isExpired(expiry)) ctx.addIssue({ code: 'custom', message: 'This card has expired. Use a different card' })
+      }),
+    cvc: z
+      .string()
+      .min(1, 'Enter the security code')
+      .refine((value) => !value || /^\d{3}$/.test(value.trim()), 'Enter the 3-digit security code on the back of your card'),
     name: z.string().trim().min(1, 'Enter the name on the card'),
   })
-  .superRefine((card, ctx) => {
-    const brand = detectBrand(card.number)
-    const digits = digitsOnly(card.number)
-    if (card.number && (!luhnValid(digits) || digits.length < 13)) {
-      ctx.addIssue({ code: 'custom', path: ['number'], message: 'Check your card number — it looks mistyped' })
-    }
-    if (card.expiry) {
-      const expiry = parseExpiry(card.expiry)
-      if (!expiry) ctx.addIssue({ code: 'custom', path: ['expiry'], message: 'Enter the expiry date as MM / YY' })
-      else if (isExpired(expiry)) ctx.addIssue({ code: 'custom', path: ['expiry'], message: 'This card has expired. Use a different card' })
-    }
-    const cvcLength = brand === 'amex' ? 4 : 3
-    if (card.cvc && digitsOnly(card.cvc).length !== cvcLength) {
-      ctx.addIssue({ code: 'custom', path: ['cvc'], message: `Enter the ${cvcLength}-digit security code` })
-    }
-  })
+
 export type CardFormValues = z.input<typeof CardFormSchema>

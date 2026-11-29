@@ -53,7 +53,7 @@ export function OrderReview({ contact, address, instructions, slot, lines }: Ord
             {address.building}, {address.street}, {address.area}, {address.city}
           </p>
           <p className="text-fg-secondary">{contact.phone}</p>
-          {instructions ? <p className="text-fg-muted">Note for driver: {instructions}</p> : null}
+          {instructions ? <p className="text-fg-muted">Delivery instructions: {instructions}</p> : null}
         </ReviewRow>
         <ReviewRow icon={<Clock />} title="Delivery time" to={ROUTES.checkoutDeliveryTime} changeLabel="Change delivery time">
           <p className="text-label text-fg-primary">{slotText(slot)}</p>

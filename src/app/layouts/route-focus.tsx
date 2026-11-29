@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
+import type { SearchNavigationState } from '@/features/search/search-entry'
 
 /**
  * After in-app navigation, move focus to the new page's main heading so
@@ -8,14 +9,17 @@ import { useLocation } from 'react-router'
  * a moment later, so it waits briefly for the heading to appear.
  */
 export function RouteFocus() {
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   const first = useRef(true)
+  // Typing in the header search opens results; focus must stay in the search box.
+  const keepFocus = (state as Partial<SearchNavigationState> | null)?.fromSearchInput === true
 
   useEffect(() => {
     if (first.current) {
       first.current = false
       return undefined
     }
+    if (keepFocus) return undefined
     let frame = 0
     const deadline = performance.now() + 1500
     const tryFocus = () => {
@@ -29,6 +33,8 @@ export function RouteFocus() {
     }
     frame = requestAnimationFrame(tryFocus)
     return () => cancelAnimationFrame(frame)
+    // Only on a change of page; keepFocus is read for that change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
   return null

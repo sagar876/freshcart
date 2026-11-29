@@ -21,6 +21,7 @@ import {
   findAddress,
   confirmPayment,
   getOrder,
+  listOrders,
   getPayment,
   holdSlot,
   listAddresses,
@@ -205,8 +206,18 @@ export function createHandlers(db: MockDb, config: MockConfig) {
     ),
 
     http.get(
+      api('/orders'),
+      route('orders', ({ request }) => {
+        // Demo only: a real API would take the customer from the signed-in session, never from the URL.
+        const customerId = new URL(request.url).searchParams.get('customerId')
+        if (!customerId) return errorResponse(401, 'unauthorized', 'Sign in to see your orders.')
+        return HttpResponse.json(listOrders(customerId, db, now()))
+      }),
+    ),
+
+    http.get(
       api('/orders/:id'),
-      route('order', ({ params }) => HttpResponse.json(getOrder(String(params['id']), db))),
+      route('order', ({ params }) => HttpResponse.json(getOrder(String(params['id']), db, now()))),
     ),
 
     http.post(

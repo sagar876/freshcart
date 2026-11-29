@@ -3,7 +3,7 @@ import { CartLineInputSchema } from './cart'
 import { AddressSchema, DeliverySlotSchema } from './checkout'
 import { PriceBreakdownSchema } from './pricing'
 
-export const OrderStatusSchema = z.enum(['pending_payment', 'confirmed'])
+export const OrderStatusSchema = z.enum(['pending_payment', 'confirmed', 'cancelled'])
 export type OrderStatus = z.infer<typeof OrderStatusSchema>
 
 export const OrderLineSchema = z.object({
@@ -44,6 +44,8 @@ export const OrderSchema = z.object({
   slot: DeliverySlotSchema,
   /** Set when paid (or at creation for cash on delivery). */
   payment: PaymentSummarySchema.nullable(),
+  /** Signed-in customer who placed it; absent for guest orders (not shown in any order history). */
+  customerId: z.string().optional(),
 })
 export type Order = z.infer<typeof OrderSchema>
 
@@ -59,6 +61,8 @@ export const CreateOrderRequestSchema = z.object({
   promoCode: z.string().optional(),
   /** Total the shopper agreed to; the order is refused if the server total differs. */
   expectedTotal: z.number().int(),
+  /** Set when a signed-in customer checks out, so the order appears in their order history. */
+  customerId: z.string().optional(),
 })
 export type CreateOrderRequest = z.infer<typeof CreateOrderRequestSchema>
 
