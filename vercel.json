@@ -2,11 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm build:with-storybook",
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|mockServiceWorker\\.js|freshcart-sw\\.js|favicon\\.svg|robots\\.txt).*)",
+      "source": "/((?!assets/|images/|mockServiceWorker\\.js|freshcart-sw\\.js|favicon\\.svg|robots\\.txt|storybook).*)",
       "destination": "/index.html"
     }
   ],
@@ -71,6 +71,22 @@
           "value": "camera=(), microphone=(), geolocation=()"
         }
       ]
+    },
+    {
+      "source": "/storybook/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/storybook",
+      "destination": "/storybook/",
+      "permanent": false
     }
   ]
 }
