@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton, SkeletonGroup, SkeletonText } from '@/components/ui/skeleton'
 import { CartBar } from '@/features/cart/cart-bar'
 import { PrivacyChoicesButton } from '@/features/consent/consent-banner'
+import { DisplayPreferences } from '@/features/preferences/display-preferences'
 import { getErrorMessage } from '@/lib/errors'
 import { CategoryNav } from '../components/category-nav'
 import { ProductGrid } from '../components/product-grid'
@@ -104,7 +105,8 @@ export function ShopPage() {
         </>
       )}
 
-      <footer className="flex justify-center border-t border-line-subtle pt-4">
+      <footer className="flex flex-col items-center gap-4 border-t border-line-subtle pt-4">
+        <DisplayPreferences />
         <PrivacyChoicesButton />
       </footer>
 

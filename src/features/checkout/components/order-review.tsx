@@ -22,7 +22,7 @@ function ReviewRow({ icon, title, to, changeLabel, children }: { icon: ReactNode
       <Link
         to={to}
         aria-label={changeLabel}
-        className="-my-2 -mr-2 inline-flex min-h-touch shrink-0 items-center rounded-md px-3 text-label text-fg-brand hover:bg-surface-subtle focus-ring"
+        className="-my-2 -me-2 inline-flex min-h-touch shrink-0 items-center rounded-md px-3 text-label text-fg-brand hover:bg-surface-subtle focus-ring"
       >
         Change
       </Link>

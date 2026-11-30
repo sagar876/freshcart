@@ -34,7 +34,7 @@ export function LocationSelector({ className }: { className?: string }) {
         }}
         data-clarity-mask="True"
         className={cn(
-          'group -ml-2 flex min-h-touch min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-left hover:bg-surface-subtle focus-ring',
+          'group -ms-2 flex min-h-touch min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-start hover:bg-surface-subtle focus-ring',
           className,
         )}
       >

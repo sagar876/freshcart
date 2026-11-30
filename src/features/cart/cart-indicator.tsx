@@ -40,7 +40,7 @@ export function CartIndicator({ itemCount, className }: CartIndicatorProps) {
       {hasItems ? (
         <span
           aria-hidden="true"
-          className="absolute top-0.5 right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-action px-1 text-caption text-fg-inverse tabular-nums ring-2 ring-surface lg:hidden"
+          className="absolute top-0.5 end-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-action px-1 text-caption text-fg-inverse tabular-nums ring-2 ring-surface lg:hidden"
         >
           {displayCount}
         </span>

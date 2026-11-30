@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/config/routes'
-import { checkoutNavState } from '@/features/checkout/steps'
+import { useExpressCheckout } from '@/features/checkout/use-express-checkout'
 import { formatMoney } from '@/domain/money'
 import { BillDetails } from '../components/bill-details'
 import { CartItemRow } from '../components/cart-item-row'
@@ -36,13 +36,12 @@ function CheckoutAction({ summary, describedById, compact = false }: { summary: 
       ? "We couldn't confirm your total. Try again."
       : null
   const label = compact ? 'Checkout' : 'Proceed to checkout'
+  const express = useExpressCheckout()
 
   if (summary.canCheckout) {
     return (
-      <Button asChild size="lg" fullWidth>
-        <Link to={ROUTES.checkoutDetails} state={checkoutNavState('cart')}>
-          {label} <ChevronRight aria-hidden="true" />
-        </Link>
+      <Button size="lg" fullWidth loading={express.preparing} loadingText="Getting your saved details…" onClick={() => void express.start()}>
+        {label} <ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />
       </Button>
     )
   }
@@ -65,13 +64,13 @@ export function CartPage() {
   return (
     <div className="flex flex-col gap-4 pb-28 lg:pb-0">
       <div className="flex flex-col gap-1">
-        <Link to={ROUTES.home} className="-ml-2 inline-flex min-h-touch w-fit items-center gap-1 rounded-md px-2 text-label text-fg-brand hover:bg-surface-subtle focus-ring">
-          <ArrowLeft aria-hidden="true" className="size-icon-md" /> Continue shopping
+        <Link to={ROUTES.home} className="-ms-2 inline-flex min-h-touch w-fit items-center gap-1 rounded-md px-2 text-label text-fg-brand hover:bg-surface-subtle focus-ring">
+          <ArrowLeft aria-hidden="true" className="size-icon-md rtl:-scale-x-100" /> Continue shopping
         </Link>
         <h1 className="text-h1 text-fg-primary md:text-display">
           Your cart
           {!summary.isEmpty ? (
-            <span className="ml-2 text-body-lg font-normal text-fg-muted">
+            <span className="mx-2 text-body-lg font-normal text-fg-muted">
               {itemCount} {itemCount === 1 ? 'item' : 'items'}
             </span>
           ) : null}

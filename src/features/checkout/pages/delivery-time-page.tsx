@@ -122,7 +122,7 @@ export function DeliveryTimePage() {
             {address.area}, {address.city}
           </span>
         </div>
-        <Button asChild variant="tertiary" className="-my-2 -mr-2">
+        <Button asChild variant="tertiary" className="-my-2 -me-2">
           <Link to={ROUTES.checkoutDetails} aria-label="Change delivery details">
             Change
           </Link>

@@ -41,7 +41,7 @@ export function AddressRadioCard({
         disabled ? 'cursor-not-allowed bg-surface-subtle' : 'cursor-pointer',
         checked ? 'border-line-selected bg-surface-selected shadow-[inset_0_0_0_1px_var(--fc-color-border-selected)]' : 'border-line-subtle',
         !checked && !disabled && 'hover:border-line',
-        unavailableReason ? 'pr-14' : className,
+        unavailableReason ? 'pe-14' : className,
       )}
     >
       <input type="radio" id={id} checked={checked} disabled={disabled} aria-describedby={describedBy} className="sr-only" {...inputProps} />
@@ -73,7 +73,7 @@ export function AddressRadioCard({
   return (
     <div className={cn('relative', className)}>
       {card}
-      <InfoTip label={`Why can't I choose ${optionName ?? 'this option'}?`} className="absolute top-2 right-2">
+      <InfoTip label={`Why can't I choose ${optionName ?? 'this option'}?`} className="absolute top-2 end-2">
         {unavailableReason}
       </InfoTip>
     </div>

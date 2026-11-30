@@ -10,7 +10,7 @@ export function RepeatOrderNotice() {
 
   return (
     <Alert tone="warning" title={`Some items from ${result.orderNumber} have changed`} onDismiss={clear}>
-      <ul className="mt-1 flex list-disc flex-col gap-1 pl-5">
+      <ul className="mt-1 flex list-disc flex-col gap-1 ps-5">
         {result.notSold.map((name) => (
           <li key={`gone-${name}`}>
             <strong>{name}</strong> wasn't added: we no longer sell it.

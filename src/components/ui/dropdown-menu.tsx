@@ -42,11 +42,11 @@ function DropdownMenuRadioItem({ className, children, ...props }: ComponentProps
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      className={cn(itemBase, 'pr-10 data-[state=checked]:text-fg-brand', className)}
+      className={cn(itemBase, 'pe-10 data-[state=checked]:text-fg-brand', className)}
       {...props}
     >
       {children}
-      <MenuPrimitive.ItemIndicator className="absolute right-3 flex">
+      <MenuPrimitive.ItemIndicator className="absolute end-3 flex">
         <Check aria-hidden="true" className="text-fg-brand!" />
       </MenuPrimitive.ItemIndicator>
     </MenuPrimitive.RadioItem>

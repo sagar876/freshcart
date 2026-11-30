@@ -156,3 +156,62 @@
     --fc-motion-duration-slow: 0ms;
   }
 }
+
+/*
+ * Dark theme: the same semantic tokens with dark values. Applies when the shopper
+ * picks Dark, or picks System (the default) and their device is set to dark.
+ * Text on green actions and toasts (the "inverse" tokens) stays white on dark surfaces.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --fc-color-bg-canvas: #141412;
+  --fc-color-surface-default: #1e1d1a;
+  --fc-color-surface-elevated: #252420;
+  --fc-color-surface-subtle: #2c2b27;
+  --fc-color-surface-selected: #16301f;
+  --fc-color-surface-overlay: rgb(0 0 0 / 0.6);
+  --fc-color-surface-inverse: #3a3833;
+
+  --fc-color-text-primary: #f1efe8;
+  --fc-color-text-secondary: #d2cfc5;
+  --fc-color-text-muted: #a9a59a;
+  --fc-color-text-inverse: #ffffff;
+  --fc-color-text-brand: #7fc79a;
+  --fc-color-text-brand-inverse: var(--fc-color-brand-200);
+  --fc-color-text-disabled: #6e6a61;
+
+  --fc-color-icon-default: #e6e3da;
+  --fc-color-icon-muted: #a9a59a;
+  --fc-color-icon-inverse: #ffffff;
+
+  --fc-color-border-subtle: #36342f;
+  --fc-color-border-default: #7a766c;
+  --fc-color-border-focus: #6ea6ea;
+  --fc-color-border-selected: #4fa771;
+
+  --fc-color-action-primary: var(--fc-color-brand-500);
+  --fc-color-action-primary-hover: var(--fc-color-brand-600);
+  --fc-color-action-primary-pressed: var(--fc-color-brand-700);
+  --fc-color-action-secondary: #1e1d1a;
+  --fc-color-action-secondary-hover: #16301f;
+  --fc-color-action-disabled: #2c2b27;
+
+  --fc-color-accent-highlight: #4a4220;
+
+  --fc-color-status-success-bg: #142a1b;
+  --fc-color-status-success-fg: #84d39f;
+  --fc-color-status-success-border: #3e945f;
+  --fc-color-status-warning-bg: #33260e;
+  --fc-color-status-warning-fg: #f0c27c;
+  --fc-color-status-warning-border: #b45309;
+  --fc-color-status-error-bg: #3a1917;
+  --fc-color-status-error-fg: #f49891;
+  --fc-color-status-error-border: #d9433a;
+  --fc-color-status-info-bg: #15233a;
+  --fc-color-status-info-fg: #95bff0;
+  --fc-color-status-info-border: #4a86cf;
+
+  --fc-elevation-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+  --fc-elevation-sticky: 0 -4px 16px rgb(0 0 0 / 0.5);
+  --fc-elevation-overlay: 0 12px 32px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+}

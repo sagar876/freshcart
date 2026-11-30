@@ -38,7 +38,7 @@ export function CartItemRow({ line }: { line: CartSummaryLine }) {
             <p className="text-body-sm text-fg-secondary tabular-nums">
               {formatMoney(snapshot.price)} each
               {snapshot.mrp > snapshot.price ? (
-                <span className="ml-1.5 text-caption text-fg-muted">
+                <span className="mx-1.5 text-caption text-fg-muted">
                   <span className="sr-only">, was </span>
                   <s>{formatMoney(snapshot.mrp)}</s>
                 </span>
@@ -74,7 +74,7 @@ export function CartItemRow({ line }: { line: CartSummaryLine }) {
               </p>
             </>
           ) : (
-            <Button variant="tertiary" onClick={remove} aria-label={`Remove ${snapshot.name} from cart`} className="-ml-3 sm:ml-0">
+            <Button variant="tertiary" onClick={remove} aria-label={`Remove ${snapshot.name} from cart`} className="-ms-3 sm:ms-0">
               Remove
             </Button>
           )}

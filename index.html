@@ -8,6 +8,16 @@
     <meta name="description" content="FreshCart — groceries delivered fast." />
     <title>FreshCart</title>
     <script>
+      // Apply saved display preferences before first paint (see src/features/preferences).
+      try {
+        var p = (JSON.parse(localStorage.getItem('freshcart.preferences') || '{}').state) || {}
+        var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.dir = p.direction === 'rtl' ? 'rtl' : 'ltr'
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1e1d1a')
+      } catch (e) {}
+    </script>
+    <script>
       // Shop page only: start downloading the first product photo (the page's largest image) while the app loads.
       // It's the first product in the catalogue's default order; if that ever changes, this is only a wasted 12 KB.
       if (location.pathname === '/') {

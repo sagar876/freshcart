@@ -50,7 +50,7 @@ export function Alert({ tone = 'info', title, children, action, onDismiss, class
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="-my-2.5 -mr-2.5 inline-flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-md text-icon hover:bg-surface/60 focus-ring"
+          className="-my-2.5 -me-2.5 inline-flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-md text-icon hover:bg-surface/60 focus-ring"
         >
           <X aria-hidden="true" className="size-icon-md" />
         </button>

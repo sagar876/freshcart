@@ -112,7 +112,7 @@ function DialogHeader({ title, description, hideTitle = false, hideClose = false
         {hideTitle ? <VisuallyHidden.Root>{titleNode}</VisuallyHidden.Root> : titleNode}
         {hideClose ? null : (
           <DialogPrimitive.Close
-            className="-mr-2 ml-auto inline-flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-md text-icon hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus"
+            className="-me-2 ms-auto inline-flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-md text-icon hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus"
             aria-label="Close"
           >
             <X aria-hidden="true" className="size-icon-lg" />

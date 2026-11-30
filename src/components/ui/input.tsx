@@ -26,11 +26,11 @@ export function Input({ className, leadingIcon, trailing, invalid, disabled, id,
       data-invalid={isInvalid || undefined}
       data-disabled={disabled || undefined}
       className={cn(
-        'flex h-control-md w-full items-center gap-2 rounded-md border border-line bg-surface pr-3 pl-4 transition-colors transition-fast',
+        'flex h-control-md w-full items-center gap-2 rounded-md border border-line bg-surface pe-3 ps-4 transition-colors transition-fast',
         'focus-within:border-line-focus focus-within:shadow-[inset_0_0_0_1px_var(--fc-color-border-focus)]',
         'data-invalid:border-error-border data-invalid:shadow-[inset_0_0_0_1px_var(--fc-color-status-error-border)]',
         'data-disabled:border-line-subtle data-disabled:bg-surface-subtle',
-        leadingIcon ? 'pl-3' : null,
+        leadingIcon ? 'ps-3' : null,
         className,
       )}
     >
@@ -51,7 +51,7 @@ export function Input({ className, leadingIcon, trailing, invalid, disabled, id,
         )}
         {...props}
       />
-      {trailing ? <span className="-mr-2 flex items-center text-icon-muted">{trailing}</span> : null}
+      {trailing ? <span className="-me-2 flex items-center text-icon-muted">{trailing}</span> : null}
     </div>
   )
 }

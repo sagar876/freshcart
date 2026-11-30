@@ -40,19 +40,19 @@ export function CheckoutLayout() {
               event.preventDefault()
               back.goBack()
             }}
-            className="-ml-2 inline-flex min-h-touch shrink-0 items-center gap-1.5 rounded-md pr-3 pl-2 text-label text-fg-primary hover:bg-surface-subtle focus-ring"
+            className="-ms-2 inline-flex min-h-touch shrink-0 items-center gap-1.5 rounded-md pe-3 ps-2 text-label text-fg-primary hover:bg-surface-subtle focus-ring"
           >
-            <ArrowLeft aria-hidden="true" className="size-icon-md" />
+            <ArrowLeft aria-hidden="true" className="size-icon-md rtl:-scale-x-100" />
             <span className="lg:hidden">
               Back<span className="sr-only">{back.label.replace(/^Back/, '')}</span>
             </span>
             <span className="hidden lg:inline">{back.label}</span>
           </a>
-          <span aria-hidden="true" className="hidden h-6 border-l border-line-subtle lg:block" />
+          <span aria-hidden="true" className="hidden h-6 border-s border-line-subtle lg:block" />
           <Wordmark className="hidden lg:inline-flex" />
           <p className="flex-1 text-center text-h3 text-fg-primary lg:hidden">Checkout</p>
           <span aria-hidden="true" className="hidden flex-1 lg:block" />
-          <p className="flex w-20 items-center justify-end gap-2 text-label text-fg-secondary lg:ml-auto lg:w-auto">
+          <p className="flex w-20 items-center justify-end gap-2 text-label text-fg-secondary lg:ms-auto lg:w-auto">
             <Lock aria-hidden="true" className="size-icon-md text-icon-muted" />
             <span className="sr-only lg:not-sr-only">Secure checkout</span>
           </p>

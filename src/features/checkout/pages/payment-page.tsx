@@ -2,7 +2,7 @@ import { Banknote, CreditCard, Lock, Plus, Smartphone } from 'lucide-react'
 import { useDocumentTitle } from '@/lib/use-document-title'
 import type { FormEvent } from 'react'
 import { useWatch } from 'react-hook-form'
-import { Link, Navigate } from 'react-router'
+import { Link, Navigate, useLocation } from 'react-router'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
@@ -22,6 +22,7 @@ import { CheckoutActionBar, CheckoutInlineAction } from '../components/checkout-
 import { OrderReview } from '../components/order-review'
 import { DECLINE_MESSAGES } from '../payment-messages'
 import { APPLE_PAY, CASH_ON_DELIVERY, NEW_CARD, usePaymentStep } from '../use-payment-step'
+import type { ExpressCheckoutState } from '../use-express-checkout'
 
 const FORM_ID = 'checkout-payment-form'
 
@@ -57,6 +58,8 @@ export function PaymentPage() {
   const summary = useCartSummary()
   const step = usePaymentStep()
   const cardNumber = useWatch({ control: step.cardForm.control, name: 'number' })
+  // Returning customers can arrive here straight from the cart (express checkout).
+  const express = (useLocation().state as Partial<ExpressCheckoutState> | null)?.express === true
 
   if (!address || !contact) return <Navigate to={ROUTES.checkoutDetails} replace />
   if (!slot) return <Navigate to={ROUTES.checkoutDeliveryTime} replace />
@@ -78,7 +81,11 @@ export function PaymentPage() {
     <>
       <div className="flex flex-col gap-1">
         <h1 className="text-h1 text-fg-primary">Payment & review</h1>
-        <p className="text-body-sm text-fg-secondary">Check everything, then pay. Nothing is added at this step.</p>
+        <p className="text-body-sm text-fg-secondary">
+          {express
+            ? 'We’ve filled in your saved address, a delivery time and your saved card. Change anything below, then pay.'
+            : 'Check everything, then pay. Nothing is added at this step.'}
+        </p>
       </div>
 
       <Alert tone="info" title="Prototype checkout">

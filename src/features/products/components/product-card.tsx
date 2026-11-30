@@ -85,7 +85,7 @@ export function ProductCard({
           className={cn(outOfStock && 'opacity-50 grayscale')}
         />
         {product.discountPercent > 0 && !outOfStock ? (
-          <Badge tone="brand" className="absolute top-2 left-2 bg-action text-fg-inverse">
+          <Badge tone="brand" className="absolute top-2 start-2 bg-action text-fg-inverse">
             {product.discountPercent}% off
           </Badge>
         ) : null}

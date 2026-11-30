@@ -74,7 +74,7 @@ export function OrderCard({ order, onRepeat, repeating, busy }: OrderCardProps) 
           <Clock aria-hidden="true" className="mt-0.5 size-icon-sm shrink-0 text-icon-muted" />
           <dd className="text-fg-secondary">{slotText(order.slot)}</dd>
         </div>
-        <div className="flex items-start gap-2 sm:justify-end">
+        <div className="flex items-start justify-between gap-2 sm:justify-end">
           <dt className="text-fg-secondary">Total incl. fees</dt>
           <dd className="text-price text-fg-primary">{formatMoney(order.breakdown.total)}</dd>
         </div>
@@ -119,7 +119,7 @@ export function OrderCard({ order, onRepeat, repeating, busy }: OrderCardProps) 
         <span id={`${titleId}-repeat-hint`} className="sr-only">
           Adds these products to your cart at today's prices and stock, for you to review.
         </span>
-        <Button variant="tertiary" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((v) => !v)} className="-ml-3 self-start">
+        <Button variant="tertiary" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((v) => !v)} className="-ms-3 self-start">
           {open ? 'Hide details' : 'Order details'}
           <ChevronDown aria-hidden="true" className={cn('transition-transform transition-fast', open && 'rotate-180')} />
         </Button>

@@ -42,7 +42,7 @@ export function CardFields({ register, setValue, errors, number }: CardFieldsPro
           maxLength={23}
           enterKeyHint="next"
           leadingIcon={<CreditCard />}
-          trailing={brand ? <span className="pr-2 text-caption text-fg-secondary">{brand}</span> : null}
+          trailing={brand ? <span className="pe-2 text-caption text-fg-secondary">{brand}</span> : null}
           {...format('number', formatCardNumber)}
         />
       </FormField>

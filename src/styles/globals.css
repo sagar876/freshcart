@@ -242,6 +242,18 @@
     outline-offset: var(--fc-space-2);
   }
 
+  /*
+   * RTL layout with English text: order each line by its own first letter (so "1 kg" and
+   * "13% off" read correctly) while it stays aligned to the right edge like the layout.
+   */
+  [dir='rtl'] :where(p, span, h1, h2, h3, h4, label, dt, dd, li, a, button, s, strong, legend, figcaption, input, textarea) {
+    unicode-bidi: plaintext;
+    text-align: right;
+  }
+  [dir='rtl'] :where(input, textarea)::placeholder {
+    unicode-bidi: plaintext;
+  }
+
   /* Headings receive focus programmatically after navigation (RouteFocus); they aren't controls, so no ring. */
   h1[tabindex='-1']:focus {
     outline: none;

@@ -40,7 +40,9 @@ export function useCheckoutBack(step: CheckoutStepId) {
   const navigate = useNavigate()
   const { state } = useLocation()
   const index = stepIndex(step)
-  const previous = index > 0 ? CHECKOUT_STEPS[index - 1] : undefined
+  // Express checkout (returning customers) jumps from the cart straight to payment: Back returns to the cart.
+  const cameFromCart = (state as Partial<CheckoutNavigationState> | null)?.checkoutFrom === 'cart'
+  const previous = index > 0 && !cameFromCart ? CHECKOUT_STEPS[index - 1] : undefined
   const target = previous
     ? { id: previous.id, path: previous.path, label: `Back to ${previous.title.toLowerCase()}` }
     : { id: 'cart' as const, path: ROUTES.cart, label: 'Back to cart' }

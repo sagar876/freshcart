@@ -21,7 +21,7 @@ export default function SonnerToasterHost() {
           content: 'min-w-0 flex-1',
           title: 'text-body-sm',
           actionButton:
-            'tap -my-2 -mr-2 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm px-2 text-label text-fg-brand-inverse hover:underline focus-ring in-data-[type=error]:text-error-fg in-data-[type=error]:underline',
+            'tap -my-2 -me-2 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm px-2 text-label text-fg-brand-inverse hover:underline focus-ring in-data-[type=error]:text-error-fg in-data-[type=error]:underline',
         },
       }}
     />

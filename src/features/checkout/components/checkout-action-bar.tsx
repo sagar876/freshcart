@@ -42,7 +42,7 @@ export function CheckoutActionBar({ label, shortLabel, form, loading = false, lo
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line-subtle bg-surface-elevated px-4 pt-3 pb-[max(var(--fc-space-12),env(safe-area-inset-bottom))] shadow-sticky lg:hidden">
       <div className="mx-auto flex max-w-[45rem] items-center gap-3">
         <Dialog>
-          <DialogTrigger className="-ml-2 flex min-h-touch shrink-0 cursor-pointer flex-col items-start rounded-md px-2 py-1 text-left hover:bg-surface-subtle focus-ring">
+          <DialogTrigger className="-ms-2 flex min-h-touch shrink-0 cursor-pointer flex-col items-start rounded-md px-2 py-1 text-start hover:bg-surface-subtle focus-ring">
             <span className="flex items-center gap-1 text-caption text-fg-muted">
               Total <ChevronUp aria-hidden="true" className="size-icon-sm" />
             </span>
@@ -62,7 +62,7 @@ export function CheckoutActionBar({ label, shortLabel, form, loading = false, lo
           ) : (
             <span className="truncate">{label}</span>
           )}
-          <ChevronRight aria-hidden="true" />
+          <ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />
         </Button>
       </div>
     </div>
@@ -74,7 +74,7 @@ export function CheckoutInlineAction({ label, form, loading = false, loadingText
   return (
     <div className="hidden lg:block">
       <Button type="submit" form={form} size="lg" fullWidth loading={loading} loadingText={loadingText ?? ''}>
-        {label} <ChevronRight aria-hidden="true" />
+        {label} <ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />
       </Button>
     </div>
   )

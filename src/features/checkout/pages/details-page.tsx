@@ -122,7 +122,7 @@ export function DetailsPage() {
         <div className="flex items-center gap-2 text-body-sm text-fg-secondary">
           <UserRound aria-hidden="true" className="size-icon-md text-icon-muted" />
           <span className="min-w-0 flex-1 truncate">Signed in as {customer.email}</span>
-          <Button variant="tertiary" className="-mr-3" onClick={signOut}>
+          <Button variant="tertiary" className="-me-3" onClick={signOut}>
             Not you?
           </Button>
         </div>
@@ -144,7 +144,7 @@ export function DetailsPage() {
                 <p className="text-fg-secondary">{contactValues.email}</p>
                 <p className="text-fg-secondary">{contactValues.phone}</p>
               </div>
-              <Button variant="tertiary" className="-my-2 -mr-2" onClick={() => setEditingContact(true)} aria-label="Edit contact details">
+              <Button variant="tertiary" className="-my-2 -me-2" onClick={() => setEditingContact(true)} aria-label="Edit contact details">
                 <Pencil aria-hidden="true" /> Edit
               </Button>
             </div>

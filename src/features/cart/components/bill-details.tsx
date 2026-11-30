@@ -29,7 +29,7 @@ function Row({
         <span className={emphasis ? 'text-h3 text-fg-primary' : 'text-body-sm text-fg-secondary'}>{label}</span>
         {hint ? <span className="text-caption text-fg-muted">{hint}</span> : null}
       </dt>
-      <dd className={cn('shrink-0 text-right tabular-nums', emphasis ? 'text-price-lg text-fg-primary' : 'text-body-sm text-fg-primary')}>
+      <dd className={cn('shrink-0 text-end tabular-nums', emphasis ? 'text-price-lg text-fg-primary' : 'text-body-sm text-fg-primary')}>
         {value}
       </dd>
     </div>

@@ -77,7 +77,7 @@ export function CartBar() {
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-1 text-button">
-          View cart <ChevronRight aria-hidden="true" className="size-icon-md" />
+          View cart <ChevronRight aria-hidden="true" className="size-icon-md rtl:-scale-x-100" />
         </span>
       </Link>
     </aside>

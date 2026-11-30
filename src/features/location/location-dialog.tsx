@@ -44,7 +44,7 @@ export default function LocationDialog({ open, onOpenChange }: { open: boolean; 
             tone="error"
             title="Couldn't load your addresses"
             action={
-              <Button variant="tertiary" className="-ml-3" onClick={() => void addresses.refetch()}>
+              <Button variant="tertiary" className="-ms-3" onClick={() => void addresses.refetch()}>
                 Try again
               </Button>
             }
