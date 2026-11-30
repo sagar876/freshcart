@@ -40,7 +40,7 @@ function CheckoutAction({ summary, describedById, compact = false }: { summary: 
 
   if (summary.canCheckout) {
     return (
-      <Button size="lg" fullWidth loading={express.preparing} loadingText="Getting your saved details…" onClick={() => void express.start()}>
+      <Button size="lg" fullWidth loading={express.preparing} loadingText="Preparing…" onClick={() => void express.start()}>
         {label} <ChevronRight aria-hidden="true" className="rtl:-scale-x-100" />
       </Button>
     )

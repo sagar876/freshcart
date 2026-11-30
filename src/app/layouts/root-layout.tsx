@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router'
 import { Container } from '@/components/layout/container'
+import { BackToTop } from '@/components/shared/back-to-top'
 import { selectItemCount, useCartStore } from '@/features/cart/cart-store'
 import { AppHeader } from './app-header'
 
@@ -15,6 +16,7 @@ export function RootLayout() {
           <Outlet />
         </Container>
       </main>
+      <BackToTop />
     </>
   )
 }
